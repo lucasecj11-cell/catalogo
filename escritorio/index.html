@@ -1,0 +1,1588 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Escritório · naMari</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f5cdd7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2a171d" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-title" content="Escritório">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath fill='%23d7192a' d='M12 21.6 10.3 20C4.2 14.5.2 10.9.2 6.5.2 2.9 3 .2 6.6.2c2 0 3.9.9 5.4 2.4C13.5 1.1 15.4.2 17.4.2 21 .2 23.8 2.9 23.8 6.5c0 4.4-4 8-10.1 13.5z'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="../icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Elite&text=naMri&display=block">
+<style>
+  /* 🏢 Escritório da equipe naMari (08/12/2026). Página só do dono: cada funcionário na sua sala, com uma luz
+     (sempre com texto) que diz como ele está, a esteira das peças passando de sala em sala, os avisos e o diário.
+     O combinado com a Sheila está em escritorio/CONTRATO.md. Visual igual ao do catálogo: parede rosa, preto,
+     coração vermelho, fonte Jost; a máquina de escrever (Special Elite) SÓ na logo. */
+  :root {
+    --fonte: "Jost", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --maquina: "Special Elite", "Courier New", monospace;
+    --fundo: #fff8f9; --papel: #ffffff; --tinta: #141414; --suave: #6f5d62; --linha: #f1dfe4; --linha-forte: #e3c9d0; --cinza: #f6f0f2;
+    --coracao: #d7192a; --preco: #c8101f; --btn: #141414; --btn-txt: #ffffff; --sombra: rgba(90, 30, 45, .14);
+    /* a parede rosa do topo */
+    --parede-rosa: radial-gradient(120% 95% at 50% 25%, #fbe4ea 0%, #f5cdd7 55%, #ecbac8 100%); --topo-txt: #141414; --topo-suave: #5c4850;
+    /* as luzes: cor, fundo da plaquinha e texto */
+    --verde: #1b9a52; --verde-fundo: #e2f5e9; --verde-txt: #0f5f33;
+    --ambar: #e09400; --ambar-fundo: #fff0cc; --ambar-txt: #6e4700;
+    --vermelho: #d7192a; --vermelho-fundo: #fde2e5; --vermelho-txt: #9e0d1b;
+    --azul: #3567b0; --azul-fundo: #e5eefa; --azul-txt: #1f4479;
+    --apagada: #9a8e92; --apagada-fundo: #eee7e9; --apagada-txt: #54484c;
+    /* a planta */
+    --parede: #2a2024; --parede-w: 5px; --piso: #f6e7da; --piso-risco: rgba(140, 90, 60, .10);
+    --mesa: #c69568; --mesa-topo: #dcb187; --tapete: #f8d3dd; --obra: #efebe8; --obra-risco: rgba(60, 50, 50, .07); --obra-parede: #b4a7ab;
+    --esteira: #3b3337; --trilho: #a3a3a3; --seta-esteira: rgba(255, 255, 255, .2);
+    --fita: #161616; --fita-txt: #ffffff; --fita-clara: #f3f1ee; --fita-clara-txt: #141414;
+    color-scheme: light;
+  }
+  /* modo escuro: pelo celular (ou forçado nos testes com ?tema=escuro) */
+  :root[data-tema="escuro"] {
+    --fundo: #141012; --papel: #1f191b; --tinta: #f6eff1; --suave: #b8a7ac; --linha: #2f2528; --linha-forte: #45373c; --cinza: #2a2225;
+    --coracao: #ff4d5b; --preco: #ff6a75; --btn: #f6eff1; --btn-txt: #141012; --sombra: rgba(0, 0, 0, .45);
+    --parede-rosa: radial-gradient(120% 95% at 50% 25%, #4a2a34 0%, #351d25 55%, #28151b 100%); --topo-txt: #fbeef2; --topo-suave: #d8bcc5;
+    --verde: #3fcf7e; --verde-fundo: #12301f; --verde-txt: #93efb8;
+    --ambar: #ffbf3a; --ambar-fundo: #3a2a08; --ambar-txt: #ffd98a;
+    --vermelho: #ff5361; --vermelho-fundo: #3f1418; --vermelho-txt: #ffb6bd;
+    --azul: #7ea9ec; --azul-fundo: #15233a; --azul-txt: #bcd3f6;
+    --apagada: #6f6468; --apagada-fundo: #2b2326; --apagada-txt: #c7babe;
+    --parede: #d9cace; --piso: #2a2125; --piso-risco: rgba(255, 255, 255, .045);
+    --mesa: #6e4e37; --mesa-topo: #84603f; --tapete: #3d2830; --obra: #221c1f; --obra-risco: rgba(255, 255, 255, .05); --obra-parede: #6f6266;
+    --esteira: #4a4045; --trilho: #7d7d7d; --seta-esteira: rgba(255, 255, 255, .22);
+    --fita: #f3f3f3; --fita-txt: #121212; --fita-clara: #2c2528; --fita-clara-txt: #f3f3f3;
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-tema="claro"]) {
+      --fundo: #141012; --papel: #1f191b; --tinta: #f6eff1; --suave: #b8a7ac; --linha: #2f2528; --linha-forte: #45373c; --cinza: #2a2225;
+      --coracao: #ff4d5b; --preco: #ff6a75; --btn: #f6eff1; --btn-txt: #141012; --sombra: rgba(0, 0, 0, .45);
+      --parede-rosa: radial-gradient(120% 95% at 50% 25%, #4a2a34 0%, #351d25 55%, #28151b 100%); --topo-txt: #fbeef2; --topo-suave: #d8bcc5;
+      --verde: #3fcf7e; --verde-fundo: #12301f; --verde-txt: #93efb8;
+      --ambar: #ffbf3a; --ambar-fundo: #3a2a08; --ambar-txt: #ffd98a;
+      --vermelho: #ff5361; --vermelho-fundo: #3f1418; --vermelho-txt: #ffb6bd;
+      --azul: #7ea9ec; --azul-fundo: #15233a; --azul-txt: #bcd3f6;
+      --apagada: #6f6468; --apagada-fundo: #2b2326; --apagada-txt: #c7babe;
+      --parede: #d9cace; --piso: #2a2125; --piso-risco: rgba(255, 255, 255, .045);
+      --mesa: #6e4e37; --mesa-topo: #84603f; --tapete: #3d2830; --obra: #221c1f; --obra-risco: rgba(255, 255, 255, .05); --obra-parede: #6f6266;
+      --esteira: #4a4045; --trilho: #7d7d7d; --seta-esteira: rgba(255, 255, 255, .22);
+      --fita: #f3f3f3; --fita-txt: #121212; --fita-clara: #2c2528; --fita-clara-txt: #f3f3f3;
+      color-scheme: dark;
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  * { -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body { margin: 0; background: var(--fundo); color: var(--tinta); font: 400 15px/1.5 var(--fonte); font-synthesis: none; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  body:has(dialog[open]) { overflow: hidden; }
+  button, input { font: inherit; color: inherit; }
+  a { color: inherit; }
+  h1, h2, h3, p { text-wrap: pretty; }
+  :focus-visible { outline: 3px solid var(--coracao); outline-offset: 3px; }
+  .coracao { fill: var(--coracao); }
+  .ico { width: 18px; height: 18px; flex: none; }
+  .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  [hidden] { display: none !important; }
+
+  /* ---------- a logo (a mesma do catálogo) ---------- */
+  .logo { font-family: var(--maquina); font-weight: 400; line-height: 1; letter-spacing: -.01em; white-space: nowrap; display: inline-block; }
+  .logo .i { position: relative; display: inline-block; }
+  .logo .i svg { position: absolute; left: 50%; top: -.035em; width: .37em; height: auto; transform: translateX(-38%); transform-origin: 50% 60%; animation: bate 2.8s ease-in-out infinite; }
+  @keyframes bate { 0%, 70%, 100% { scale: 1; } 76% { scale: 1.22; } 84% { scale: .96; } 90% { scale: 1.12; } }
+
+  /* ---------- topo: a parede rosa ---------- */
+  .topo { position: relative; isolation: isolate; color: var(--topo-txt); background: var(--parede-rosa); padding: calc(8px + env(safe-area-inset-top)) 12px 62px; }
+  .topo::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; mix-blend-mode: multiply; opacity: .9;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .22 0 0 0 0 .3 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .topo-in { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; gap: 8px; max-width: 1180px; margin: 0 auto; }
+  .marca { grid-column: 2; display: flex; flex-direction: column; align-items: center; margin: 0; font-weight: 400; }
+  .marca .logo { font-size: 36px; }
+  .marca .logo .coracao { fill: #d7192a; }
+  .marca-sub { margin-top: 4px; font: 600 11px/1 var(--fonte); letter-spacing: .2em; text-transform: uppercase; }
+  .redondo { width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; transition: background .2s; text-decoration: none; }
+  .redondo:hover { background: rgba(255, 255, 255, .45); }
+  .redondo .ico { width: 22px; height: 22px; }
+  .redondo.girando .ico { animation: gira .9s linear infinite; }
+  @keyframes gira { to { rotate: 360deg; } }
+  .atualizado { margin: 12px auto 0; max-width: 1180px; text-align: center; font: 500 12.5px/1.3 var(--fonte); color: var(--topo-suave); }
+  .atualizado::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; background: var(--verde); vertical-align: 1px; }
+  .atualizado.velho::before { background: var(--ambar); }
+  .atualizado.indo::before { background: var(--topo-suave); animation: pisca .8s infinite alternate; }
+
+  /* ---------- faixa: sem internet / Sheila demorando ---------- */
+  .faixa { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; padding: 10px 14px; background: #141414; color: #fff; font: 500 13.5px/1.35 var(--fonte); text-align: center; }
+  .faixa button { min-height: 34px; padding: 0 14px; border: 1px solid rgba(255, 255, 255, .5); border-radius: 999px; background: none; color: #fff; cursor: pointer; font: 600 12px/1 var(--fonte); letter-spacing: .06em; }
+
+  /* ---------- miolo ---------- */
+  main { max-width: 1180px; margin: 0 auto; padding: 0 14px 24px; }
+  .bloco { margin-top: 40px; scroll-margin-top: 60px; }
+  .bloco-cabeca { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+  .bloco h2 { display: flex; align-items: center; gap: 10px; margin: 0; font: 500 23px/1.15 var(--fonte); letter-spacing: -.01em; }
+  .bloco-sub { margin: 4px 0 0; font: 400 14px/1.4 var(--fonte); color: var(--suave); }
+  .conta { min-width: 26px; height: 26px; padding: 0 8px; border-radius: 13px; display: inline-grid; place-items: center; font: 600 14px/1 var(--fonte); letter-spacing: 0; color: #fff; background: var(--ambar); }
+  .conta.problema { background: var(--vermelho); }
+  .bloco h3 { margin: 22px 0 10px; font: 600 11.5px/1 var(--fonte); letter-spacing: .18em; text-transform: uppercase; color: var(--suave); }
+  .vazio-feliz { margin: 0; padding: 16px 18px; border-radius: 14px; background: var(--verde-fundo); color: var(--verde-txt); font: 500 15px/1.4 var(--fonte); }
+  .vazio-calmo { margin: 0; padding: 18px; border: 1.5px dashed var(--linha-forte); border-radius: 14px; color: var(--suave); font: 400 14.5px/1.5 var(--fonte); text-align: center; }
+
+  /* ---------- cartão "Agora": responde em 2 segundos ---------- */
+  .agora { position: relative; z-index: 2; margin: -46px 0 0; padding: 18px 16px 16px; border-radius: 18px; background: var(--papel); box-shadow: 0 16px 36px var(--sombra), 0 2px 6px var(--sombra); border-top: 6px solid var(--cor, var(--verde)); }
+  .agora.ok { --cor: var(--verde); --cor-fundo: var(--verde-fundo); --cor-txt: var(--verde-txt); }
+  .agora.atencao { --cor: var(--ambar); --cor-fundo: var(--ambar-fundo); --cor-txt: var(--ambar-txt); }
+  .agora.problema { --cor: var(--vermelho); --cor-fundo: var(--vermelho-fundo); --cor-txt: var(--vermelho-txt); }
+  .agora.espera { --cor: var(--linha-forte); }
+  .agora-cabeca { display: grid; grid-template-columns: 52px 1fr; gap: 14px; align-items: start; }
+  .agora-icone { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 50%; background: var(--cor); color: #fff; }
+  .agora.atencao .agora-icone { color: #1d1400; }
+  .agora-icone svg { width: 28px; height: 28px; }
+  .agora-icone.pulsa { animation: chama 2s ease-in-out infinite; }
+  @keyframes chama { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--cor) 45%, transparent); } 50% { box-shadow: 0 0 0 9px color-mix(in srgb, var(--cor) 0%, transparent); } }
+  .agora h2 { margin: 1px 0 0; font: 600 25px/1.12 var(--fonte); letter-spacing: -.015em; }
+  .agora-txt { margin: 6px 0 0; font: 400 15.5px/1.45 var(--fonte); }
+  .agora-mais { margin: 6px 0 0; font: 500 14px/1.4 var(--fonte); color: var(--suave); }
+  .agora-acao { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; margin: 14px 0 0; border-radius: 12px; background: var(--btn); color: var(--btn-txt); text-decoration: none; font: 600 13px/1 var(--fonte); letter-spacing: .12em; text-transform: uppercase; }
+  .agora-acao svg { width: 16px; height: 16px; }
+  .agora > .hoje { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--linha); }
+  .hoje-rot { margin: 0 0 10px; font: 600 11px/1 var(--fonte); letter-spacing: .2em; text-transform: uppercase; color: var(--suave); }
+  .numeros { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .numeros li { padding: 10px 4px 9px; border-radius: 12px; background: var(--cinza); text-align: center; }
+  .numeros b { display: block; font: 600 24px/1 var(--fonte); letter-spacing: -.01em; }
+  .numeros span { display: block; margin-top: 5px; font: 500 11.5px/1.15 var(--fonte); color: var(--suave); }
+  .numeros .rs { display: block; margin-top: 3px; font: 600 11.5px/1 var(--fonte); color: var(--preco); }
+  .hoje-det { margin: 10px 0 0; font: 400 13px/1.45 var(--fonte); color: var(--suave); text-align: center; }
+
+  /* ---------- precisa de você (avisos) ---------- */
+  .avisos { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .aviso { position: relative; padding: 14px 14px 14px 18px; border-radius: 14px; background: var(--papel); box-shadow: 0 1px 0 var(--linha), 0 6px 18px var(--sombra); overflow: hidden; }
+  .aviso::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--cor); }
+  .aviso.problema { --cor: var(--vermelho); --cor-fundo: var(--vermelho-fundo); --cor-txt: var(--vermelho-txt); }
+  .aviso.atencao { --cor: var(--ambar); --cor-fundo: var(--ambar-fundo); --cor-txt: var(--ambar-txt); }
+  .aviso.info { --cor: var(--azul); --cor-fundo: var(--azul-fundo); --cor-txt: var(--azul-txt); }
+  .aviso-rot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 0; font: 600 11px/1.2 var(--fonte); letter-spacing: .14em; text-transform: uppercase; color: var(--cor-txt); }
+  .aviso-rot .pilula { padding: 4px 8px 3px; border-radius: 999px; background: var(--cor-fundo); }
+  .aviso-rot .de { letter-spacing: .06em; color: var(--suave); }
+  .aviso-txt { margin: 8px 0 0; font: 500 16px/1.4 var(--fonte); }
+  .aviso-acao { margin: 8px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--cinza); font: 400 14.5px/1.5 var(--fonte); }
+  .aviso-acao b { display: block; margin-bottom: 2px; font: 600 11px/1.3 var(--fonte); letter-spacing: .14em; text-transform: uppercase; color: var(--suave); }
+  .bts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .bt { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1.5px solid var(--btn); border-radius: 12px; background: var(--btn); color: var(--btn-txt); cursor: pointer; text-decoration: none; font: 600 14px/1 var(--fonte); }
+  .bt .ico { width: 16px; height: 16px; }
+  .bt.claro { background: transparent; color: var(--tinta); border-color: var(--linha-forte); }
+  .bt:active { transform: scale(.98); }
+  .saber { margin-top: 12px; border-radius: 14px; background: var(--azul-fundo); color: var(--azul-txt); }
+  .saber summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 0 16px; cursor: pointer; list-style: none; font: 600 14.5px/1.3 var(--fonte); }
+  .saber summary::-webkit-details-marker { display: none; }
+  .saber summary::after { content: "+"; font: 400 22px/1 var(--fonte); }
+  .saber[open] summary::after { content: "–"; }
+  .saber .avisos { padding: 0 10px 10px; }
+
+  /* =====================================================================
+     A PLANTA DO ESCRITÓRIO
+     ===================================================================== */
+  .predio { display: grid; gap: 34px; }
+  .andar-rot { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; margin: 0 0 16px; font: 600 12px/1.2 var(--fonte); letter-spacing: .16em; text-transform: uppercase; }
+  .andar-num { width: 28px; height: 28px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--tinta); color: var(--fundo); font: 600 13px/1 var(--fonte); letter-spacing: 0; }
+  .andar-rot small { font: 500 12.5px/1.2 var(--fonte); letter-spacing: .02em; text-transform: none; color: var(--suave); }
+  .em-obras { padding: 5px 9px 4px; border-radius: 4px; background: #ffd23f; color: #141414; font: 700 11px/1 var(--fonte); letter-spacing: .16em; }
+
+  /* térreo: as 4 salas dividindo as paredes, com a esteira passando por todas.
+     Celular: uma embaixo da outra, esteira descendo pela esquerda. Computador: lado a lado, esteira embaixo. */
+  .terreo { --esteira-l: 10px; --esteira-w: 54px; position: relative; display: grid; grid-template-columns: minmax(0, 1fr); }
+  .esteira { position: absolute; z-index: 1; left: var(--esteira-l); top: 10px; bottom: 10px; width: var(--esteira-w); border-radius: 27px; pointer-events: none;
+    border-left: 3px solid var(--trilho); border-right: 3px solid var(--trilho); background-color: var(--esteira);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='30'%3E%3Cpath d='M16 9l8 8 8-8' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' opacity='.22'/%3E%3C/svg%3E");
+    background-size: 48px 30px; background-repeat: repeat-y; background-position: center 0; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .35), 0 3px 8px rgba(0, 0, 0, .12); }
+  .esteira.anda { animation: desce 1.4s linear infinite; }
+  @keyframes desce { to { background-position: center 30px; } }
+  .sala { position: relative; display: flex; flex-direction: column; min-height: 222px; margin-top: calc(var(--parede-w) * -1); padding: 0 12px 12px calc(var(--esteira-l) + var(--esteira-w) + 6px);
+    border: var(--parede-w) solid var(--parede); background-color: var(--piso); }
+  .esteira + .sala { margin-top: 0; }
+  /* pisos diferentes em cada sala */
+  .sala[data-id="sheila"] { background-image: linear-gradient(45deg, var(--piso-risco) 25%, transparent 25%, transparent 75%, var(--piso-risco) 75%), linear-gradient(45deg, var(--piso-risco) 25%, transparent 25%, transparent 75%, var(--piso-risco) 75%); background-size: 28px 28px; background-position: 0 0, 14px 14px; }
+  .sala[data-id="carlao"] { background-image: repeating-linear-gradient(0deg, transparent 0 21px, var(--piso-risco) 21px 22px), repeating-linear-gradient(90deg, transparent 0 89px, var(--piso-risco) 89px 90px); }
+  .sala[data-id="kleber"] { background-image: radial-gradient(circle at 50% 30%, rgba(255, 255, 255, .55), transparent 60%); }
+  :root[data-tema="escuro"] .sala[data-id="kleber"] { background-image: radial-gradient(circle at 50% 30%, rgba(255, 255, 255, .06), transparent 60%); }
+  @media (prefers-color-scheme: dark) { :root:not([data-tema="claro"]) .sala[data-id="kleber"] { background-image: radial-gradient(circle at 50% 30%, rgba(255, 255, 255, .06), transparent 60%); } }
+  .sala[data-id="vitrinista"] { background-image: radial-gradient(var(--piso-risco) 1.2px, transparent 1.6px); background-size: 12px 12px; }
+  /* tocar na sala inteira abre a ficha (o botão cobre a sala; as fichinhas das peças ficam por cima) */
+  .sala-bt { position: absolute; inset: calc(var(--parede-w) * -1); z-index: 3; width: auto; padding: 0; border: 0; background: transparent; cursor: pointer; border-radius: 0; }
+  .sala-bt:hover { background: rgba(255, 255, 255, .12); }
+  .sala-bt:focus-visible { outline: 3px solid var(--coracao); outline-offset: -2px; }
+  .sala-topo { position: relative; display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-top: -14px; pointer-events: none; }
+  /* plaquinha de nome: fitinha de rotulador */
+  .fitinha { position: relative; z-index: 2; display: inline-block; padding: 7px 13px 6px; background: var(--fita); color: var(--fita-txt); font: 600 11.5px/1 var(--fonte); letter-spacing: .2em; text-transform: uppercase; white-space: nowrap;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 4px) 50%, 100% 100%, 0 100%, 4px 50%); transform: rotate(-1.6deg); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14); }
+  .fitinha.clara { background: var(--fita-clara); color: var(--fita-clara-txt); }
+  /* a luz da sala: sempre com texto */
+  .luz { --l: var(--apagada); --l-fundo: var(--apagada-fundo); --l-txt: var(--apagada-txt);
+    display: inline-flex; align-items: center; gap: 7px; flex: none; margin-top: 21px; padding: 5px 10px 5px 8px; border-radius: 999px; background: var(--l-fundo); color: var(--l-txt); font: 600 12px/1.1 var(--fonte); white-space: nowrap; }
+  .luz i { width: 10px; height: 10px; flex: none; border-radius: 50%; background: var(--l); box-shadow: 0 0 0 3px color-mix(in srgb, var(--l) 28%, transparent); }
+  .luz.trabalhando, .luz.pronta { --l: var(--verde); --l-fundo: var(--verde-fundo); --l-txt: var(--verde-txt); }
+  .luz.trabalhando i { animation: brilha 1.5s ease-in-out infinite; }
+  @keyframes brilha { 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--l) 8%, transparent), 0 0 10px var(--l); } }
+  .luz.atencao { --l: var(--ambar); --l-fundo: var(--ambar-fundo); --l-txt: var(--ambar-txt); }
+  .luz.atencao i { animation: pisca .9s ease-in-out infinite alternate; }
+  .luz.problema { --l: #fff; --l-fundo: var(--vermelho); --l-txt: #fff; }
+  .luz.problema i { animation: pisca .6s ease-in-out infinite alternate; }
+  .luz.folga { --l: #4a4f68; --l-fundo: #262a3d; --l-txt: #e6e8f5; }
+  .luz.folga i { box-shadow: none; border: 1.5px solid #9aa0c0; background: transparent; }
+  .luz.semnoticias i { background: transparent; border: 1.5px dashed var(--apagada); box-shadow: none; }
+  .luz.aberta i { background: transparent; border: 1.5px dashed var(--apagada); box-shadow: none; }
+  @keyframes pisca { to { opacity: .3; } }
+
+  /* a cena: o funcionário na mesa (vista de cima, com o rosto de frente) */
+  .cena { position: relative; height: 104px; margin: 8px 0 4px; pointer-events: none; }
+  .tapete { position: absolute; left: 50%; top: 26px; width: 212px; height: 72px; margin-left: -106px; border-radius: 40px; background: var(--tapete); opacity: .85; }
+  .avatar { position: absolute; left: 50%; top: 6px; z-index: 1; width: 56px; height: 56px; margin-left: -28px; display: grid; place-items: center; border-radius: 50%; background: var(--papel);
+    font-size: 30px; line-height: 1; box-shadow: 0 0 0 3px var(--anel, var(--verde)), 0 6px 12px rgba(60, 20, 30, .2); }
+  .mesa { position: absolute; left: 50%; top: 52px; z-index: 2; width: 168px; height: 34px; margin-left: -84px; border-radius: 8px; background: linear-gradient(var(--mesa-topo), var(--mesa)); box-shadow: 0 5px 0 rgba(0, 0, 0, .13), inset 0 -3px 0 rgba(0, 0, 0, .08); }
+  .balcao { width: 188px; margin-left: -94px; border-radius: 44px 44px 10px 10px / 22px 22px 10px 10px; }
+  .prop { position: absolute; z-index: 3; font-size: 20px; line-height: 1; }
+  .prop.d { left: calc(50% + 40px); top: 54px; }
+  .prop.e { left: calc(50% - 66px); top: 56px; }
+  .canto { position: absolute; left: 0; top: 0; font-size: 19px; line-height: 1; }
+  .selo-estado { position: absolute; left: calc(50% + 14px); top: 0; z-index: 4; width: 22px; height: 22px; border-radius: 50%; background: var(--anel); color: #fff; font: 700 14px/22px var(--fonte); text-align: center; box-shadow: 0 0 0 2px var(--papel); }
+  .estado-atencao .selo-estado { color: #241800; }
+  .estado-trabalhando, .estado-pronta { --anel: var(--verde); }
+  .estado-atencao { --anel: var(--ambar); }
+  .estado-problema { --anel: var(--vermelho); }
+  .estado-folga { --anel: #5b6283; }
+  .estado-semnoticias { --anel: var(--apagada); }
+  .estado-atencao.sala { box-shadow: inset 0 0 0 3px var(--ambar); }
+  .estado-problema.sala { box-shadow: inset 0 0 0 3px var(--vermelho); }
+  .estado-problema .cena::before { content: ""; position: absolute; inset: -8px -6px; border-radius: 10px; background: repeating-linear-gradient(-45deg, color-mix(in srgb, var(--vermelho) 11%, transparent) 0 10px, transparent 10px 20px); }
+  .estado-semnoticias .cena { filter: grayscale(1); opacity: .55; }
+  /* de folga: luz apagada, noite na sala */
+  .estado-folga .cena::after { content: ""; position: absolute; inset: -8px -6px; z-index: 5; border-radius: 10px; background: rgba(20, 26, 56, .46); }
+  .lua { position: absolute; right: 2px; top: 0; z-index: 6; font-size: 18px; }
+  .zzz { position: absolute; left: calc(50% + 24px); top: -2px; z-index: 6; font: 600 13px/1 var(--fonte); color: #e8ebff; letter-spacing: .08em; animation: dorme 3s ease-in-out infinite; }
+  @keyframes dorme { 0% { opacity: 0; translate: 0 6px; } 30%, 70% { opacity: 1; } 100% { opacity: 0; translate: 6px -8px; } }
+  /* trabalhando: cada um do seu jeito */
+  .ondas { position: absolute; left: calc(50% + 58px); top: 44px; z-index: 3; width: 18px; height: 18px; border: 2px solid transparent; border-right-color: var(--verde); border-radius: 50%; opacity: 0; }
+  .ondas + .ondas { left: calc(50% + 62px); top: 40px; width: 26px; height: 26px; }
+  .estado-trabalhando .tel { animation: toca 2.2s ease-in-out infinite; transform-origin: 50% 80%; }
+  .estado-trabalhando .ondas { animation: onda 2.2s ease-out infinite; }
+  .estado-trabalhando .ondas + .ondas { animation-delay: .15s; }
+  @keyframes toca { 0%, 40%, 100% { rotate: 0deg; } 5%, 15%, 25% { rotate: -14deg; } 10%, 20%, 30% { rotate: 14deg; } }
+  @keyframes onda { 0%, 100% { opacity: 0; } 8%, 30% { opacity: 1; } 45% { opacity: 0; } }
+  .digitando { position: absolute; left: calc(50% + 26px); top: -2px; z-index: 4; display: flex; gap: 4px; padding: 7px 9px; border-radius: 12px 12px 12px 3px; background: var(--papel); box-shadow: 0 3px 8px rgba(0, 0, 0, .15); }
+  .digitando i { width: 6px; height: 6px; border-radius: 50%; background: var(--suave); animation: digita 1.1s ease-in-out infinite; }
+  .digitando i:nth-child(2) { animation-delay: .15s; } .digitando i:nth-child(3) { animation-delay: .3s; }
+  @keyframes digita { 0%, 60%, 100% { translate: 0 0; opacity: .45; } 30% { translate: 0 -4px; opacity: 1; } }
+  .estado-trabalhando .teclado { animation: tecla .35s steps(2) infinite; }
+  @keyframes tecla { 50% { translate: 0 1px; } }
+  .fundo-foto { position: absolute; left: 50%; top: -2px; width: 120px; height: 62px; margin-left: -60px; border-radius: 6px 6px 0 0; background: linear-gradient(#fbe9ee, #fff 80%); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .06); }
+  :root[data-tema="escuro"] .fundo-foto { background: linear-gradient(#3a2a30, #2c2427 80%); }
+  @media (prefers-color-scheme: dark) { :root:not([data-tema="claro"]) .fundo-foto { background: linear-gradient(#3a2a30, #2c2427 80%); } }
+  .luz-estudio { position: absolute; left: calc(50% + 70px); top: 6px; z-index: 3; width: 26px; height: 22px; border: 2px solid #3a3a3a; border-radius: 3px; background: #f4f4f4; }
+  .luz-estudio::after { content: ""; position: absolute; left: 50%; top: 100%; width: 2px; height: 34px; margin-left: -1px; background: #3a3a3a; }
+  .flash { position: absolute; left: 50%; top: 34px; z-index: 6; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 50%; opacity: 0;
+    background: radial-gradient(circle, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, .75) 22%, rgba(255, 255, 255, 0) 62%); }
+  .estado-trabalhando .flash { animation: flash 3.4s ease-out infinite; }
+  .estado-trabalhando .luz-estudio { animation: dispara 3.4s ease-out infinite; }
+  @keyframes flash { 0%, 80% { opacity: 0; scale: .5; } 83% { opacity: 1; scale: 1; } 100% { opacity: 0; scale: 1.25; } }
+  @keyframes dispara { 0%, 80%, 100% { box-shadow: none; } 83% { box-shadow: 0 0 18px 8px rgba(255, 255, 255, .95); background: #fff; } }
+  .vitrine-mini { position: absolute; left: 50%; top: 52px; z-index: 2; width: 178px; height: 38px; margin-left: -89px; display: flex; align-items: flex-end; justify-content: space-around; padding: 0 10px 2px;
+    border: 2px solid var(--parede); border-radius: 6px; background: linear-gradient(rgba(190, 225, 250, .55), rgba(255, 255, 255, .35)); font-size: 20px; line-height: 1; box-shadow: 0 5px 0 rgba(0, 0, 0, .1); }
+  :root[data-tema="escuro"] .vitrine-mini { background: linear-gradient(rgba(120, 160, 200, .25), rgba(255, 255, 255, .06)); }
+  @media (prefers-color-scheme: dark) { :root:not([data-tema="claro"]) .vitrine-mini { background: linear-gradient(rgba(120, 160, 200, .25), rgba(255, 255, 255, .06)); } }
+  .lampadas { position: absolute; left: 50%; top: 46px; z-index: 3; width: 166px; margin-left: -83px; display: flex; justify-content: space-between; }
+  .lampadas i { width: 8px; height: 8px; border-radius: 50%; background: #ffd75e; box-shadow: 0 0 6px 2px rgba(255, 205, 70, .7); }
+  .estado-trabalhando .lampadas i { animation: acende 1.8s ease-in-out infinite; }
+  .lampadas i:nth-child(2) { animation-delay: .18s !important; } .lampadas i:nth-child(3) { animation-delay: .36s !important; } .lampadas i:nth-child(4) { animation-delay: .54s !important; }
+  .lampadas i:nth-child(5) { animation-delay: .72s !important; } .lampadas i:nth-child(6) { animation-delay: .9s !important; } .lampadas i:nth-child(7) { animation-delay: 1.08s !important; }
+  @keyframes acende { 0%, 100% { background: #8a7a5a; box-shadow: none; } 40%, 60% { background: #ffd75e; box-shadow: 0 0 8px 3px rgba(255, 205, 70, .85); } }
+  .estado-atencao .lampadas i, .estado-problema .lampadas i, .estado-semnoticias .lampadas i { background: #8a7a5a; box-shadow: none; }
+  /* a porta (com o arco de abrir, como em planta de arquiteto) */
+  .porta { position: absolute; right: 0; top: 96px; z-index: 0; width: 30px; height: 30px; pointer-events: none;
+    border-top: 2.5px solid var(--parede); border-left: 1.5px dashed color-mix(in srgb, var(--parede) 55%, transparent); border-bottom: 1.5px dashed color-mix(in srgb, var(--parede) 55%, transparent); border-bottom-left-radius: 100%; }
+  .porta::after { content: ""; position: absolute; left: 100%; top: -2.5px; width: var(--parede-w); height: calc(100% + 2.5px); background: var(--fundo); }
+  .sala-info { position: relative; margin-top: auto; pointer-events: none; }
+  .sala-nome { margin: 0; font: 400 14px/1.3 var(--fonte); color: var(--suave); }
+  .sala-nome b { font: 600 17px/1.2 var(--fonte); color: var(--tinta); }
+  .sala-hoje { display: inline-block; margin-left: 4px; padding: 2px 7px 1px; border-radius: 999px; background: var(--cinza); font: 600 11px/1.3 var(--fonte); color: var(--suave); vertical-align: 2px; }
+  .sala-motivo { margin: 4px 0 0; font: 500 14px/1.35 var(--fonte); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .estado-problema .sala-motivo { color: var(--vermelho-txt); }
+  .estado-atencao .sala-motivo { color: var(--ambar-txt); }
+  /* a bandeja da sala: as fichinhas das peças em cima da esteira */
+  .bandeja { position: absolute; z-index: 4; left: calc(var(--esteira-l) - var(--parede-w) + 4px); top: 8px; bottom: 8px; width: calc(var(--esteira-w) - 8px);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; pointer-events: none; }
+  .fichinha { position: relative; display: grid; justify-items: center; gap: 3px; width: 46px; padding: 4px 3px 4px; border: 0; border-radius: 8px; background: var(--papel); color: var(--tinta);
+    box-shadow: 0 3px 6px rgba(0, 0, 0, .3); cursor: pointer; pointer-events: auto; font: 600 9.5px/1 var(--fonte); letter-spacing: .01em; }
+  .fichinha .mini { width: 38px; height: 38px; border-radius: 5px; }
+  .fichinha.parada { box-shadow: 0 0 0 2.5px var(--vermelho), 0 3px 6px rgba(0, 0, 0, .3); }
+  .fichinha.dorme::after { content: "🌙"; position: absolute; top: -8px; right: -8px; font-size: 13px; line-height: 1; }
+  .fichinha.parada::after { content: "!"; position: absolute; top: -7px; right: -7px; width: 17px; height: 17px; border-radius: 50%; background: var(--vermelho); color: #fff; font: 700 11px/17px var(--fonte); text-align: center; }
+  .fichinha.mais { min-height: 46px; align-content: center; font: 600 14px/1 var(--fonte); }
+  .fichinha.mais small { font: 500 9px/1 var(--fonte); color: var(--suave); }
+  .fichinha:focus-visible { outline-offset: 2px; }
+  /* miniatura da peça (foto, foto original ou um cabide quando não tem) */
+  .mini { position: relative; display: block; overflow: hidden; background: var(--cinza); }
+  .mini img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .mini.sem { display: grid; place-items: center; color: var(--suave); }
+  .mini.sem svg { width: 64%; height: auto; }
+
+  /* 1º andar: em obras, com as vagas abertas */
+  .obras { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: 10px; }
+  .obras::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 8px; border-radius: 2px; background: repeating-linear-gradient(-45deg, #ffd23f 0 10px, #141414 10px 20px); opacity: .9; }
+  .vaga { position: relative; display: flex; flex-direction: column; align-items: center; min-height: 196px; margin: 0 0 -2px -2px; padding: 0 10px 12px; text-align: center;
+    border: 2px dashed var(--obra-parede); background-color: var(--obra); background-image: linear-gradient(var(--obra-risco) 1px, transparent 1px), linear-gradient(90deg, var(--obra-risco) 1px, transparent 1px); background-size: 22px 22px; }
+  .vaga:nth-child(2n+1) { margin-left: 0; }
+  .vaga:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .vaga .sala-bt { inset: -2px; }
+  .vaga .fitinha { align-self: flex-start; margin-top: -13px; }
+  .placa { position: relative; z-index: 1; margin-top: 20px; padding: 7px 10px 6px; border: 2px solid var(--tinta); border-radius: 3px; background: var(--papel); transform: rotate(-3deg); box-shadow: 0 4px 0 rgba(0, 0, 0, .08); pointer-events: none; }
+  .placa::before, .placa::after { content: ""; position: absolute; bottom: 100%; width: 1.5px; height: 14px; background: var(--suave); }
+  .placa::before { left: 18px; transform: rotate(14deg); transform-origin: bottom; } .placa::after { right: 18px; transform: rotate(-14deg); transform-origin: bottom; }
+  .placa b { display: block; font: 700 12px/1.1 var(--fonte); letter-spacing: .14em; text-transform: uppercase; }
+  .placa small { display: block; margin-top: 3px; font: 600 12px/1 var(--fonte); color: var(--preco); }
+  .vaga-mesa { position: relative; margin-top: 12px; width: 92px; height: 40px; display: grid; place-items: center; border: 1.5px dashed var(--obra-parede); border-radius: 8px; pointer-events: none; }
+  .vaga-mesa .fantasma { font-size: 24px; line-height: 1; filter: grayscale(1); opacity: .5; }
+  .vaga-mesa .cadeira { position: absolute; top: -15px; left: 50%; margin-left: -9px; font-size: 16px; opacity: .7; }
+  .vaga-nome { margin: 10px 0 0; font: 400 12.5px/1.35 var(--fonte); color: var(--suave); pointer-events: none; }
+  .vaga-nome b { display: block; font: 600 14.5px/1.25 var(--fonte); color: var(--tinta); }
+
+  /* ---------- esteira das peças ---------- */
+  .fases { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; counter-reset: f; }
+  .fase { position: relative; padding: 12px 4px 10px; border-radius: 12px; background: var(--papel); box-shadow: 0 1px 0 var(--linha), 0 4px 12px var(--sombra); text-align: center; }
+  .fase b { display: block; font: 600 26px/1 var(--fonte); }
+  .fase span { display: block; margin-top: 5px; font: 600 11.5px/1.2 var(--fonte); }
+  .fase small { display: block; margin-top: 3px; font: 400 11px/1.2 var(--fonte); color: var(--suave); }
+  .fase:not(:last-child)::after { content: ""; position: absolute; right: -6px; top: 50%; z-index: 1; width: 6px; height: 10px; margin-top: -5px; background: var(--suave); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+  .fase.tem-parada { box-shadow: 0 0 0 2px var(--vermelho), 0 4px 12px var(--sombra); }
+  .fase.tem-parada b { color: var(--vermelho); }
+  .fases-extra { margin: 10px 0 0; font: 400 13.5px/1.4 var(--fonte); color: var(--suave); text-align: center; }
+  .lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .peca-linha { width: 100%; display: grid; grid-template-columns: 58px minmax(0, 1fr) 18px; gap: 12px; align-items: center; padding: 10px 10px 10px 10px; border: 0; border-radius: 14px; background: var(--papel);
+    box-shadow: 0 1px 0 var(--linha), 0 4px 14px var(--sombra); text-align: left; cursor: pointer; }
+  .peca-linha .mini { width: 58px; height: 72px; border-radius: 8px; }
+  .peca-linha.parada { box-shadow: 0 0 0 2px var(--vermelho), 0 4px 14px var(--sombra); }
+  .peca-linha.problema { box-shadow: 0 0 0 2px var(--ambar), 0 4px 14px var(--sombra); }
+  .peca-linha b { display: block; font: 600 15.5px/1.25 var(--fonte); overflow-wrap: anywhere; }
+  .peca-linha b .cod { margin-right: 6px; padding: 2px 6px 1px; border-radius: 5px; background: var(--cinza); font: 600 12px/1.3 var(--fonte); letter-spacing: .04em; vertical-align: 1px; }
+  .peca-linha small { display: block; margin-top: 4px; font: 400 13px/1.35 var(--fonte); color: var(--suave); }
+  .peca-linha em { display: block; margin-top: 5px; font: 600 13.5px/1.35 var(--fonte); font-style: normal; color: var(--vermelho-txt); }
+  .peca-linha.problema em { color: var(--ambar-txt); }
+  .peca-linha em.calmo { color: var(--azul-txt); font-weight: 500; }
+  .peca-linha > svg { width: 18px; height: 18px; color: var(--suave); }
+  .grade-cat { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 8px; }
+  .grade-cat li:nth-child(n+9) { display: none; }
+  .foto-cat { width: 100%; display: block; padding: 0; border: 0; background: none; cursor: pointer; text-align: left; }
+  .foto-cat .mini { width: 100%; aspect-ratio: 4 / 5; border-radius: 8px; }
+  .foto-cat span { display: block; margin-top: 5px; font: 600 11px/1.2 var(--fonte); letter-spacing: .03em; }
+  .foto-cat small { display: block; font: 500 11.5px/1.2 var(--fonte); color: var(--preco); }
+
+  /* ---------- vitrine da semana ---------- */
+  .semana { padding: 16px 14px 14px; border-radius: 16px; background: var(--papel); box-shadow: 0 1px 0 var(--linha), 0 6px 18px var(--sombra); }
+  .semana-total { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 14px; font: 400 14px/1.4 var(--fonte); color: var(--suave); }
+  .semana-total b { font: 600 18px/1 var(--fonte); color: var(--tinta); }
+  .semana-total .rs b { color: var(--preco); }
+  .barras { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; align-items: end; height: 168px; }
+  .barra { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; min-width: 0; }
+  .barra .ped { display: inline-flex; align-items: center; gap: 2px; min-height: 16px; margin-bottom: 3px; font: 600 11.5px/1 var(--fonte); color: var(--preco); }
+  .barra .ped svg { width: 11px; height: 10px; }
+  .barra .num { font: 600 12px/1 var(--fonte); margin-bottom: 4px; }
+  .barra .pau { width: 100%; max-width: 34px; min-height: 3px; border-radius: 6px 6px 2px 2px; background: var(--rosa-barra, #f0a9bd); }
+  :root[data-tema="escuro"] .barra .pau { background: #b04d68; }
+  @media (prefers-color-scheme: dark) { :root:not([data-tema="claro"]) .barra .pau { background: #b04d68; } }
+  .barra.hoje .pau { background: var(--tinta); }
+  .barra .dia { margin-top: 6px; font: 500 11.5px/1.1 var(--fonte); color: var(--suave); white-space: nowrap; }
+  .barra.hoje .dia { color: var(--tinta); font-weight: 600; }
+  .legenda { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 12px 0 0; font: 400 12.5px/1.3 var(--fonte); color: var(--suave); }
+  .legenda i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 3px; background: #f0a9bd; vertical-align: -1px; }
+  .legenda svg { width: 11px; height: 10px; margin-right: 5px; vertical-align: -1px; }
+
+  /* ---------- o que aconteceu (diário) ---------- */
+  .diario { padding: 6px 14px 10px; border-radius: 16px; background: var(--papel); box-shadow: 0 1px 0 var(--linha), 0 6px 18px var(--sombra); }
+  .dia-rot { margin: 14px 0 4px; font: 600 11.5px/1 var(--fonte); letter-spacing: .18em; text-transform: uppercase; color: var(--suave); }
+  .linhas { list-style: none; margin: 0; padding: 0; }
+  .linha-d { display: grid; grid-template-columns: 44px 26px minmax(0, 1fr); gap: 6px; align-items: start; padding: 9px 0; border-bottom: 1px solid var(--linha); font: 400 14.5px/1.4 var(--fonte); }
+  .linhas li:last-child { border-bottom: 0; }
+  .linha-d time { padding-top: 1px; font: 500 12.5px/1.5 var(--fonte); color: var(--suave); font-variant-numeric: tabular-nums; }
+  .linha-d .quem-e { font-size: 17px; line-height: 1.2; text-align: center; }
+  .linha-d .quem-n { display: block; margin-bottom: 1px; font: 600 12.5px/1.3 var(--fonte); color: var(--suave); }
+  .linha-d.aviso-d .txt { color: var(--ambar-txt); }
+  .linha-d.erro-d .txt { color: var(--vermelho-txt); font-weight: 500; }
+  .linha-d .marca-t { display: inline-block; width: 17px; height: 17px; margin-right: 5px; border-radius: 50%; font: 700 11px/17px var(--fonte); text-align: center; vertical-align: 1px; color: #fff; }
+  .aviso-d .marca-t { background: var(--ambar); color: #241800; } .erro-d .marca-t { background: var(--vermelho); }
+  .chip-peca { display: inline-block; margin-left: 4px; padding: 1px 7px; border: 1px solid var(--linha-forte); border-radius: 999px; background: var(--fundo); cursor: pointer; font: 600 11.5px/1.5 var(--fonte); letter-spacing: .03em; color: var(--tinta); vertical-align: 1px; }
+  span.chip-peca { cursor: default; }
+  .mais-diario { width: 100%; min-height: 46px; margin-top: 8px; border: 1.5px solid var(--linha-forte); border-radius: 12px; background: none; cursor: pointer; font: 600 13px/1 var(--fonte); letter-spacing: .1em; text-transform: uppercase; }
+
+  /* ---------- atalhos ---------- */
+  .atalhos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .atalho { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 4px 10px; align-items: center; min-height: 72px; padding: 12px; border-radius: 14px; background: var(--papel); box-shadow: 0 1px 0 var(--linha), 0 4px 14px var(--sombra); text-decoration: none; }
+  .atalho .e { grid-row: span 2; font-size: 26px; line-height: 1; text-align: center; }
+  .atalho b { font: 600 15px/1.2 var(--fonte); }
+  .atalho small { font: 400 12.5px/1.25 var(--fonte); color: var(--suave); }
+  .atalho.off { opacity: .5; }
+
+  /* ---------- rodapé ---------- */
+  .rodape { margin-top: 48px; padding: 36px 20px calc(30px + env(safe-area-inset-bottom)); background: #141414; color: #f4eef0; text-align: center; }
+  .rodape .logo { font-size: 34px; color: #fff; }
+  .rodape .coracao { fill: #e8303f; }
+  .rodape p { max-width: 520px; margin: 14px auto 0; font: 400 14px/1.55 var(--fonte); color: #d9cdd1; }
+  .rodape code { font: 600 14px var(--fonte); color: #fff; }
+  .teste { display: inline-block; margin-top: 14px; padding: 4px 10px; border: 1px dashed #8f8187; border-radius: 999px; font: 500 12px/1.3 var(--fonte); color: #c8bbc0; }
+
+  /* ---------- abrindo / sem conseguir abrir ---------- */
+  .esperando { display: grid; gap: 12px; margin-top: 18px; }
+  .esperando i { display: block; height: 92px; border-radius: 16px; background: var(--cinza); animation: pisca 1.1s infinite alternate; }
+  .erro-total { margin-top: 18px; text-align: center; }
+
+  /* ---------- cadeado (sem chave) ---------- */
+  .cadeado { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: calc(28px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom)); background: var(--parede-rosa); color: var(--topo-txt); text-align: center; }
+  .cadeado .logo { font-size: 40px; }
+  .cadeado .logo .coracao { fill: #d7192a; }
+  .porta-trancada { position: relative; width: 104px; height: 140px; margin: 26px auto 0; border: 5px solid #141414; border-bottom: 0; border-radius: 6px 6px 0 0; background: linear-gradient(#ffffff, #f3e6ea); }
+  :root[data-tema="escuro"] .porta-trancada { border-color: #f1e6ea; background: linear-gradient(#3b2a31, #2a1f23); }
+  @media (prefers-color-scheme: dark) { :root:not([data-tema="claro"]) .porta-trancada { border-color: #f1e6ea; background: linear-gradient(#3b2a31, #2a1f23); } }
+  .porta-trancada::before { content: "ESCRITÓRIO"; position: absolute; left: 50%; top: 18px; translate: -50% 0; rotate: -2deg; padding: 5px 8px 4px; background: #161616; color: #fff; font: 600 8.5px/1 var(--fonte); letter-spacing: .2em;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 3px) 50%, 100% 100%, 0 100%, 3px 50%); }
+  .porta-trancada svg { position: absolute; left: 50%; top: 58px; width: 40px; height: 46px; margin-left: -20px; color: var(--topo-txt); }
+  .cadeado h1 { margin: 24px 0 0; font: 600 25px/1.15 var(--fonte); letter-spacing: -.01em; }
+  .cadeado .explica { max-width: 360px; margin: 10px auto 0; font: 400 16px/1.5 var(--fonte); color: var(--topo-suave); }
+  .cadeado .explica b { color: var(--topo-txt); font-weight: 600; }
+  .bt-grande { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; margin-top: 22px; padding: 0 28px; border: 0; border-radius: 14px; background: #141414; color: #fff; cursor: pointer; text-decoration: none;
+    font: 600 13.5px/1 var(--fonte); letter-spacing: .12em; text-transform: uppercase; }
+  .colar { width: 100%; max-width: 380px; margin: 30px auto 0; padding: 16px; border-radius: 16px; background: rgba(255, 255, 255, .6); text-align: left; }
+  :root[data-tema="escuro"] .colar { background: rgba(0, 0, 0, .25); }
+  @media (prefers-color-scheme: dark) { :root:not([data-tema="claro"]) .colar { background: rgba(0, 0, 0, .25); } }
+  .colar label { display: block; margin-bottom: 8px; font: 600 14px/1.3 var(--fonte); }
+  .colar-linha { display: flex; gap: 8px; }
+  .colar input { flex: 1; min-width: 0; min-height: 48px; padding: 0 12px; border: 1.5px solid rgba(20, 20, 20, .25); border-radius: 12px; background: var(--papel); color: var(--tinta); font: 400 16px var(--fonte); }
+  .colar input:focus { outline: none; border-color: var(--tinta); }
+  .colar button { min-height: 48px; padding: 0 16px; border: 0; border-radius: 12px; background: #141414; color: #fff; cursor: pointer; font: 600 14px/1 var(--fonte); }
+  :root[data-tema="escuro"] .bt-grande, :root[data-tema="escuro"] .colar button { background: #f6eff1; color: #141012; }
+  @media (prefers-color-scheme: dark) { :root:not([data-tema="claro"]) .bt-grande, :root:not([data-tema="claro"]) .colar button { background: #f6eff1; color: #141012; } }
+  .colar-erro { margin: 8px 0 0; font: 500 13.5px/1.4 var(--fonte); color: var(--vermelho-txt); }
+
+  /* ---------- fichas (janela que sobe) ---------- */
+  dialog { max-width: none; max-height: none; padding: 0; border: 0; color: var(--tinta); background: transparent; }
+  dialog::backdrop { background: rgba(20, 10, 14, .55); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+  #ficha { width: 100%; max-width: 540px; margin: auto auto 0; }
+  .folha { display: flex; flex-direction: column; max-height: 90vh; max-height: 90svh; background: var(--papel); border-radius: 20px 20px 0 0; box-shadow: 0 -12px 40px rgba(0, 0, 0, .25); }
+  #ficha[open] .folha { animation: sobe .32s cubic-bezier(.2, .9, .3, 1); }
+  @keyframes sobe { from { transform: translateY(40px); opacity: 0; } }
+  .folha-topo { display: grid; grid-template-columns: 56px minmax(0, 1fr) 44px; gap: 12px; align-items: center; padding: 18px 16px 14px; border-bottom: 1px solid var(--linha); }
+  .folha-topo .avatar { position: static; margin: 0; width: 56px; height: 56px; }
+  .folha-topo .mini { width: 56px; height: 70px; border-radius: 8px; }
+  .folha-topo h2 { margin: 0; font: 600 21px/1.15 var(--fonte); overflow-wrap: anywhere; }
+  .folha-topo h2:focus { outline: none; }
+  .folha-topo p { margin: 3px 0 0; font: 400 14px/1.3 var(--fonte); color: var(--suave); }
+  .fechar { width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--cinza); color: var(--tinta); cursor: pointer; }
+  .fechar .ico { width: 18px; height: 18px; }
+  .folha-corpo { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 4px 16px calc(22px + env(safe-area-inset-bottom)); }
+  .folha-corpo h3 { margin: 20px 0 8px; font: 600 11.5px/1 var(--fonte); letter-spacing: .18em; text-transform: uppercase; color: var(--suave); }
+  .folha-corpo p { margin: 0; font: 400 15px/1.5 var(--fonte); }
+  .estado-caixa { margin-top: 14px; padding: 12px 14px; border-radius: 14px; background: var(--l-fundo, var(--cinza)); }
+  .estado-caixa .luz { margin: 0; }
+  .estado-caixa p { margin-top: 8px; font: 500 15px/1.45 var(--fonte); }
+  /* cada linha: rótulo à esquerda e valor à direita; valor comprido desce para a linha de baixo (o rótulo nunca espreme) */
+  .dados { margin: 0; }
+  .dados > div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--linha); }
+  .dados dt, .dados dd { margin: 0; font: 400 14.5px/1.35 var(--fonte); }
+  .dados dt { color: var(--suave); }
+  .dados dd { margin-left: auto; max-width: 100%; font-weight: 600; text-align: right; overflow-wrap: anywhere; }
+  .dados dd.ruim { color: var(--vermelho-txt); }
+  .dados dd.bom { color: var(--verde-txt); }
+  .folha-corpo .linhas .linha-d { grid-template-columns: 76px minmax(0, 1fr); }
+  .passos-peca { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+  .passos-peca li { position: relative; padding-top: 18px; font: 500 11.5px/1.2 var(--fonte); color: var(--suave); text-align: center; }
+  .passos-peca li::before { content: ""; position: absolute; left: 50%; top: 2px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; border: 2px solid var(--linha-forte); background: var(--papel); z-index: 1; }
+  .passos-peca li::after { content: ""; position: absolute; left: -50%; right: 50%; top: 7px; height: 2px; background: var(--linha-forte); }
+  .passos-peca li:first-child::after { display: none; }
+  .passos-peca li.feito { color: var(--tinta); }
+  .passos-peca li.feito::before { background: var(--verde); border-color: var(--verde); }
+  .passos-peca li.feito::after { background: var(--verde); }
+  .passos-peca li.aqui { color: var(--tinta); font-weight: 600; }
+  .passos-peca li.aqui::before { width: 16px; height: 16px; margin-left: -8px; top: 0; background: var(--tinta); border-color: var(--tinta); }
+  .passos-peca li.aqui.parada::before { background: var(--vermelho); border-color: var(--vermelho); }
+  .foto-grande { display: block; width: min(100%, 260px); aspect-ratio: 4 / 5; margin: 16px auto 0; border-radius: 12px; }
+  .caixa-parada { margin-top: 14px; padding: 12px 14px; border-radius: 14px; background: var(--vermelho-fundo); color: var(--vermelho-txt); }
+  .caixa-parada.leve { background: var(--ambar-fundo); color: var(--ambar-txt); }
+  .caixa-parada.info { background: var(--azul-fundo); color: var(--azul-txt); }
+  .caixa-parada b { display: block; font: 600 16px/1.35 var(--fonte); }
+  .caixa-parada span { display: block; margin-top: 3px; font: 400 14px/1.4 var(--fonte); }
+  .faz-txt { font: 400 15.5px/1.55 var(--fonte); }
+  .folha-corpo .vaga.vaga-ficha { min-height: 0; margin: 16px 0 0; padding-bottom: 16px; border-radius: 14px; }
+  .quando-chega { margin-top: 14px; padding: 14px; border: 1.5px dashed var(--linha-forte); border-radius: 14px; font: 400 15px/1.5 var(--fonte); }
+
+  /* =====================================================================
+     COMPUTADOR
+     ===================================================================== */
+  @media (min-width: 720px) {
+    main { padding: 0 24px 32px; }
+    .topo { padding-bottom: 70px; }
+    .marca .logo { font-size: 42px; }
+    .agora { padding: 22px 24px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 10px 32px; align-items: center; }
+    .agora > .hoje { grid-column: 2; grid-row: 1 / span 2; margin: 0; padding: 0 0 0 28px; border-top: 0; border-left: 1px solid var(--linha); }
+    .agora-acao { justify-self: start; padding: 0 22px; }
+    .avisos { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+    .obras { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .vaga:nth-child(2n+1) { margin-left: -2px; }
+    .vaga:nth-child(3n+1) { margin-left: 0; }
+    .vaga:last-child:nth-child(odd) { grid-column: auto; }
+    .grade-cat { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .grade-cat li:nth-child(n+9) { display: block; }
+    .dupla { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 28px; align-items: start; }
+    .atalhos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    #ficha { margin: auto; }
+    .folha { border-radius: 18px; max-height: 86vh; }
+  }
+  @media (min-width: 960px) {
+    /* térreo lado a lado: a esteira corre embaixo, passando pelas 4 salas */
+    .terreo { --esteira-b: 10px; --esteira-h: 64px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .esteira { left: 10px; right: 10px; top: auto; bottom: var(--esteira-b); width: auto; height: var(--esteira-h); border: 0; border-top: 3px solid var(--trilho); border-bottom: 3px solid var(--trilho); border-radius: 32px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='58'%3E%3Cpath d='M9 21l8 8-8 8' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' opacity='.22'/%3E%3C/svg%3E");
+      background-size: 30px 58px; background-repeat: repeat-x; background-position: 0 center; }
+    .esteira.anda { animation-name: anda; }
+    @keyframes anda { to { background-position: 30px center; } }
+    .sala { min-height: 330px; margin: 0 0 0 calc(var(--parede-w) * -1); padding: 0 14px calc(var(--esteira-b) + var(--esteira-h) + 10px); }
+    .esteira + .sala { margin-left: 0; }
+    .bandeja { left: 4px; right: 4px; top: auto; bottom: calc(var(--esteira-b) - var(--parede-w) + 7px); width: auto; height: calc(var(--esteira-h) - 14px); flex-direction: row; gap: 10px; }
+    .fichinha { width: 44px; } .fichinha .mini { width: 36px; height: 30px; }
+    /* no computador a porta fica na parede de cima, à direita */
+    .porta { right: 18px; top: 0; border-top: 0; border-right: 2.5px solid var(--parede); }
+    .porta::after { left: auto; right: -2.5px; top: auto; bottom: 100%; width: calc(100% + 2.5px); height: var(--parede-w); }
+    .sala-topo { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .luz { margin-top: 0; }
+    .cena { height: 112px; margin-top: 14px; }
+    .obras { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .vaga:nth-child(n) { margin-left: -2px; }
+    .vaga:first-child { margin-left: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-cor" viewBox="0 0 24 22"><path d="M12 21.6 10.3 20C4.2 14.5.2 10.9.2 6.5.2 2.9 3 .2 6.6.2c2 0 3.9.9 5.4 2.4C13.5 1.1 15.4.2 17.4.2 21 .2 23.8 2.9 23.8 6.5c0 4.4-4 8-10.1 13.5z"/></symbol>
+  <symbol id="i-atualizar" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4.2h-4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 6v8" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><circle cx="12" cy="18.2" r="1.7" fill="currentColor"/></symbol>
+  <symbol id="i-seta-d" viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-seta-b" viewBox="0 0 24 24"><path d="M12 5v14m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-fora" viewBox="0 0 24 24"><path d="M14 4.5h5.5V10M19.5 4.5 11 13M18 14v4.5a1 1 0 0 1-1 1H5.5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1H10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cadeado" viewBox="0 0 40 46"><path d="M10 20v-7a10 10 0 0 1 20 0v7" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><rect x="3" y="19" width="34" height="25" rx="5" fill="currentColor"/><circle cx="20" cy="30" r="3.6" fill="#f5cdd7"/><path d="M20 31v6" stroke="#f5cdd7" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="i-cabide" viewBox="0 0 40 30"><path d="M20 10V8c0-2 2.6-2.4 2.6-4.6C22.6 1.8 21.4 1 20 1s-2.4.9-2.4 2.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M20 10 4 22.5c-1.6 1.2-.9 3 1 3h30c1.9 0 2.6-1.8 1-3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div id="app">
+  <header class="topo" id="topo">
+    <div class="topo-in">
+      <h1 class="marca"><span class="logo" aria-hidden="true">naMar<span class="i">i<svg class="coracao" viewBox="0 0 24 22"><use href="#i-cor"/></svg></span></span><span class="marca-sub" aria-hidden="true">escritório da equipe</span><span class="oculto">Escritório da equipe naMari</span></h1>
+      <button class="redondo" id="btAtualizar" aria-label="Atualizar agora"><svg class="ico" aria-hidden="true"><use href="#i-atualizar"/></svg></button>
+    </div>
+    <p class="atualizado indo" id="atualizado">Abrindo o escritório…</p>
+  </header>
+  <div class="faixa" id="faixa" role="status" hidden></div>
+  <main id="painel">
+    <section class="agora espera" aria-label="Abrindo"><div class="agora-cabeca"><span class="agora-icone"></span><div><h2>Abrindo o escritório…</h2><p class="agora-txt">A Sheila está juntando as notícias da equipe.</p></div></div></section>
+    <div class="esperando" aria-hidden="true"><i></i><i></i><i></i></div>
+  </main>
+  <footer class="rodape" id="rodape">
+    <span class="logo" aria-hidden="true">naMar<span class="i">i<svg class="coracao" viewBox="0 0 24 22"><use href="#i-cor"/></svg></span></span>
+    <p>Este link é só seu. Se ele vazar, mande <code>/escritorio novo</code> para a Sheila: ela troca a chave e o link antigo para de funcionar na hora.</p>
+    <span class="teste" id="teste" hidden></span>
+  </footer>
+</div>
+
+<section class="cadeado" id="cadeado" hidden aria-labelledby="cadeadoTitulo">
+  <span class="logo" aria-hidden="true">naMar<span class="i">i<svg class="coracao" viewBox="0 0 24 22"><use href="#i-cor"/></svg></span></span>
+  <div class="porta-trancada" aria-hidden="true"><svg><use href="#i-cadeado"/></svg></div>
+  <h1 id="cadeadoTitulo">Este escritório é só do dono</h1>
+  <p class="explica" id="cadeadoTexto"></p>
+  <a class="bt-grande" id="abrirSheila" href="https://t.me/sheila_namari_bot" target="_blank" rel="noopener">Abrir a Sheila</a>
+  <form class="colar" id="colar" autocomplete="off">
+    <label for="colarLink">Cole aqui o link que a Sheila mandou</label>
+    <div class="colar-linha"><input id="colarLink" type="text" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="https://…#chave=…"><button type="submit">Entrar</button></div>
+    <p class="colar-erro" id="colarErro" role="alert" hidden></p>
+  </form>
+</section>
+
+<dialog id="ficha" aria-labelledby="fichaTitulo">
+  <div class="folha">
+    <div class="folha-topo" id="fichaTopo"></div>
+    <div class="folha-corpo" id="fichaCorpo"></div>
+  </div>
+</dialog>
+
+<script>
+  // =====================================================================
+  //  CONFIGURAÇÃO
+  // =====================================================================
+  const SHEILA = "https://script.google.com/macros/s/AKfycby_ZSkLAnolCtiirdZykfTug9vQhdynzTBVgZnf3Bnj_dvxfwrv5xqwjGGN735HUuv6/exec";
+  const LINKS_PADRAO = { sheila: "https://t.me/sheila_namari_bot", catalogo: "https://lucasecj11-cell.github.io/catalogo/" };
+  const CADA = 30000;   // com a página aberta, pergunta de novo a cada 30 s
+  const ESPERA = 25000; // desiste de esperar a Sheila depois de 25 s
+  const GUARDA = { chave: "namari-escritorio-chave", ultimo: "namari-escritorio-ultimo", recusada: "namari-escritorio-recusada" };
+  const FUSO = "America/Sao_Paulo";
+
+  // A equipe fica TODA aqui. Funcionário novo: trocar existe para true (e a Sheila passar a mandar os dados dele em "equipe").
+  const EQUIPE = [
+    { id: "sheila", nome: "Sheila", papel: "Recepcionista", sala: "Recepção", emoji: "🛎️", existe: true, atalho: "sheila",
+      faz: "Atende no Telegram. Recebe a foto e o áudio de cada roupa nova, guarda tudo no Drive e cria a peça no quadro." },
+    { id: "carlao", nome: "Carlão", papel: "Cadastrador", sala: "Cadastro", emoji: "📋", existe: true, atalho: "quadro",
+      faz: "Ouve o áudio, olha a foto e preenche a ficha da peça no quadro: nome, categoria, tamanhos, cores e preço." },
+    { id: "kleber", nome: "Kleber", papel: "Fotógrafo", sala: "Estúdio", emoji: "📸", existe: true, atalho: "kleber",
+      faz: "Faz a foto do catálogo: recorta a roupa sem mudar nada nela e põe num fundo de estúdio. Também prepara a roupa recortada para a arara do catálogo." },
+    { id: "vitrinista", nome: "Vitrinista", papel: "cuida do catálogo", sala: "Vitrine", emoji: "🪟", existe: true, atalho: "catalogo",
+      faz: "Cuida do catálogo online: mostra as peças prontas, tira as esgotadas e conta as visitas e os pedidos." },
+    { id: "pesquisador", nome: "Pesquisador", sala: "Pesquisa", emoji: "🔎", existe: false, etapa: "Etapa 4", curto: "vê o que dá certo no Instagram",
+      faz: "Toda semana vai ver o que está dando certo no Instagram de lojas parecidas (formatos, ganchos, músicas) e guardar as dicas para o Roteirista." },
+    { id: "roteirista", nome: "Roteirista", sala: "Roteiros", emoji: "✍️", existe: false, etapa: "Etapa 5", curto: "escreve o roteiro dos vídeos",
+      faz: "A sua mãe manda a foto de uma roupa com /roteiro e ele devolve o roteiro do vídeo: o que gravar em cada cena, o texto na tela e a legenda." },
+    { id: "editor", nome: "Editor de vídeo", sala: "Ilha de edição", emoji: "🎬", existe: false, etapa: "Etapa 6", curto: "edita os vídeos que ela grava",
+      faz: "Recebe o vídeo que a sua mãe gravou, corta, põe texto e música e devolve para ela aprovar com ✅." },
+    { id: "agenda", nome: "Agenda de posts", sala: "Agenda", emoji: "📅", existe: false, etapa: "Etapa 7", curto: "posta sozinha os vídeos aprovados",
+      faz: "Guarda os vídeos aprovados e posta sozinha no @namari_feminino, espalhados pela semana." },
+    { id: "designer", nome: "Designer", sala: "Ateliê", emoji: "🎨", existe: false, etapa: "depois", curto: "carrossel e artes para os posts",
+      faz: "Faz carrosséis e artes para os posts do Instagram. Fica para depois, se vocês quiserem." },
+  ];
+  // As fases da peça, na ordem da esteira. "quem" = quem pôs a peça nessa fase (igual ao "fases" da Sheila).
+  // "espera" = a sala onde a peça fica esperando: a de quem faz o PRÓXIMO passo (peça cadastrada espera a foto no
+  // Estúdio, com o Kleber). Assim, olhando a planta, dá para ver na hora quem está segurando cada peça.
+  const FASES = [
+    { id: "recebida", nome: "Recebida", quem: "sheila", espera: "sheila", onde: "na Recepção" },
+    { id: "cadastrada", nome: "Cadastrada", quem: "carlao", espera: "kleber", onde: "no Estúdio" },
+    { id: "foto pronta", nome: "Foto pronta", quem: "kleber", espera: "vitrinista", onde: "indo para a Vitrine" },
+    { id: "no catálogo", nome: "No catálogo", quem: "vitrinista", espera: "vitrinista", onde: "na Vitrine" },
+  ];
+  const LUZ = { trabalhando: "Trabalhando agora", pronta: "Tudo certo", folga: "De folga até 8h", atencao: "Precisa de você", problema: "Com problema", semnoticias: "Sem notícias" };
+  const NIVEL = { problema: "Com problema", atencao: "Precisa de você", info: "Para saber" };
+  const SEMANA = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
+
+  // ---------------- Testes (só no computador do Claude: localhost) ----------------
+  const LOCAL = ["localhost", "127.0.0.1", "[::1]", "::1"].includes(location.hostname);
+  const Q = new URLSearchParams(location.search);
+  const FIXTURE = LOCAL ? (Q.get("fixture") || "") : "";
+  const ABRIR = LOCAL ? (Q.get("abrir") || "") : "";
+  if (LOCAL && /^(escuro|claro)$/.test(Q.get("tema") || "")) document.documentElement.dataset.tema = Q.get("tema");
+  // ?sheila= troca o endereço por uma Sheila de mentira no próprio computador (para testar chave, demora e erro)
+  const ENDERECO = LOCAL && /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?\//.test(Q.get("sheila") || "") ? Q.get("sheila") : SHEILA;
+
+  // =====================================================================
+  //  AJUDANTES
+  // =====================================================================
+  const $ = (s) => document.querySelector(s);
+  const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const ehObj = (v) => !!v && typeof v === "object" && !Array.isArray(v);
+  const obj = (v) => (ehObj(v) ? v : {});
+  const lista = (v) => (Array.isArray(v) ? v : []);
+  const str = (v) => (typeof v === "string" ? v.trim() : typeof v === "number" && isFinite(v) ? String(v) : "");
+  const numero = (v) => { const n = typeof v === "number" ? v : typeof v === "string" && v.trim() !== "" ? Number(v.replace(",", ".")) : NaN; return isFinite(n) ? n : null; };
+  const semAcento = (t) => String(t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
+  /** para comparar frases: sem acento, sem pontuação, espaços simples */
+  const normal = (t) => semAcento(t || "").replace(/[^a-z0-9]+/g, " ").trim();
+  const inteiro = (v) => { const n = numero(v); return n === null ? "—" : Math.round(n).toLocaleString("pt-BR"); };
+  const real = (v) => { const n = numero(v); return n === null ? "—" : "R$\u00a0" + n.toLocaleString("pt-BR", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }); };
+  const plural = (n, um, varios) => n + " " + (n === 1 ? um : varios);
+  const junta = (a) => (a.length > 1 ? a.slice(0, -1).join(", ") + " e " + a[a.length - 1] : a[0] || "");
+  const curto = (t, max) => (t.length > max ? t.slice(0, max - 1).trimEnd() + "…" : t);
+  const maiuscula = (t) => (t ? t[0].toUpperCase() + t.slice(1) : t);
+  // Erro que a Sheila repassa como veio (em inglês, do Google ou do Python): aqui vira português simples.
+  // O texto original continua no quadro (aba Atividade), para quem for consertar.
+  const PALAVRAS_INGLES = /\b(the|of|to|and|is|was|has|have|been|on|in|at|while|with|not|cannot|could|unable|failed|failure|error|exception|timed|timeout|invalid|denied|exceeded|request|response|server|service|file|image|object|identify|found|too|many|access|accessing|document|reading|read|expired|wrong|bad|gateway|properties|undefined|null|simultaneous|invocations)\b/gi;
+  const pareceIngles = (t) => /exception|\berror\b|typeerror|referenceerror|timed out|\bfailed\b|\bundefined\b|\bnull\b/i.test(t) || (String(t).match(PALAVRAS_INGLES) || []).length >= 2;
+  function erroParaGente(t) {
+    if (/lock|timed? ?out|time ?out|deadline|took too long/i.test(t)) return "o Google demorou demais para responder";
+    if (/too many|quota|bandwidth|rate ?limit|limit exceeded|invocations/i.test(t)) return "o Google pediu para ir mais devagar (muita coisa de uma vez)";
+    if (/permission|denied|unauthori[sz]ed|forbidden/i.test(t)) return "o Google não deixou abrir um arquivo";
+    if (/not found|no item|não foi possível encontrar/i.test(t)) return "não achou um arquivo no Drive";
+    if (/network|connect|dns|ssl|socket|unreachable|unavailable/i.test(t)) return "a internet falhou por um instante";
+    return "um erro técnico (o detalhe ficou no quadro, na aba Atividade)";
+  }
+  /** "erro: Service Spreadsheets timed out…" → "erro: o Google demorou demais para responder" (só troca o pedaço em inglês).
+   *  E "R$ 60" não se separa na quebra de linha. */
+  const paraGente = (t) => traduzir(t).replace(/R\$ (?=\d)/g, "R$\u00a0");
+  function traduzir(t) {
+    const s = str(t);
+    if (!s || !pareceIngles(s)) return s;
+    const i = s.indexOf(": "), ponto = /\.$/.test(s) ? "." : "";
+    if (i < 0) return erroParaGente(s) + ponto;
+    const cabeca = s.slice(0, i), resto = s.slice(i + 2);
+    if (pareceIngles(cabeca)) return erroParaGente(s) + ponto;
+    return pareceIngles(resto) ? cabeca + ": " + erroParaGente(resto) + ponto : s;
+  }
+  const icone = (id, cls = "ico") => `<svg class="${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+  const CORACAO = '<svg viewBox="0 0 24 22" aria-hidden="true"><use href="#i-cor"/></svg>';
+  function linkSeguro(u) { const s = str(u); if (!/^https:\/\/[^\s"'<>]+$/i.test(s)) return ""; try { new URL(s); return s; } catch (e) { return ""; } }
+  function imgSegura(u) { const s = str(u); return /^data:image\/(png|jpe?g|webp|gif|svg\+xml)[;,][^"'<>\s]*$/i.test(s) ? s : linkSeguro(s); }
+  const ls = {
+    ler(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    por(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } },
+    tirar(k) { try { localStorage.removeItem(k); } catch (e) {} },
+  };
+
+  // ---------------- Tempo (sempre no horário de Brasília) ----------------
+  // "Agora" = o "agora" que a Sheila mandou + o tempo que passou desde que a resposta chegou.
+  let relogio = { servidor: Date.now(), local: Date.now() };
+  const agora = () => relogio.servidor + (Date.now() - relogio.local);
+  const quando = (v) => { const t = Date.parse(str(v)); return isFinite(t) ? t : null; };
+  const fmt = new Intl.DateTimeFormat("en-CA", { timeZone: FUSO, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+  function partes(ms) { const o = {}; for (const p of fmt.formatToParts(new Date(ms))) o[p.type] = p.value; if (o.hour === "24") o.hour = "00"; return o; }
+  const diaDe = (ms) => { const p = partes(ms); return p.year + "-" + p.month + "-" + p.day; };
+  const hhmm = (ms) => { const p = partes(ms); return p.hour + ":" + p.minute; };
+  const horaH = (ms) => { const p = partes(ms); return Number(p.hour) + "h" + (p.minute === "00" ? "" : p.minute); };
+  const semanaDe = (ms) => { const p = partes(ms); return new Date(Date.UTC(+p.year, +p.month - 1, +p.day)).getUTCDay(); };
+  function dataCurta(ms) { const p = partes(ms), a = partes(agora()); return p.day + "/" + p.month + (p.year !== a.year ? "/" + p.year : ""); }
+  /** "agora há pouco", "há 5 min", "há 2 h", "ontem às 14:20", "25/11" */
+  function relativo(v) {
+    const t = typeof v === "number" ? v : quando(v);
+    if (t === null) return "—";
+    const a = agora(), d = a - t;
+    if (d < -90e3) return futuro(t);
+    if (d < 90e3) return "agora há pouco";
+    if (d < 36e5) return "há " + Math.floor(d / 6e4) + " min";
+    const dia = diaDe(t);
+    if (dia === diaDe(a)) return "há " + Math.floor(d / 36e5) + " h";
+    if (dia === diaDe(a - 864e5)) return "ontem às " + hhmm(t);
+    return dataCurta(t);
+  }
+  /** "daqui a 20 min", "hoje às 15h", "amanhã às 8h", "segunda às 8h", "15/12 às 8h" */
+  function futuro(v) {
+    const t = typeof v === "number" ? v : quando(v);
+    if (t === null) return "—";
+    const a = agora(), d = t - a, dia = diaDe(t);
+    if (d <= 90e3) return "agora";
+    if (d < 36e5 && dia === diaDe(a)) return "daqui a " + Math.round(d / 6e4) + " min";
+    if (dia === diaDe(a)) return "hoje às " + horaH(t);
+    if (dia === diaDe(a + 864e5)) return "amanhã às " + horaH(t);
+    if (d < 6 * 864e5) return SEMANA[semanaDe(t)] + " às " + horaH(t);
+    return dataCurta(t) + " às " + horaH(t);
+  }
+  /** "hoje às 10:10", "ontem às 10:10", "25/11 às 10:10" */
+  const dataHora = (v) => {
+    const t = quando(v);
+    if (t === null) return "—";
+    const a = agora(), dia = diaDe(t);
+    return (dia === diaDe(a) ? "hoje" : dia === diaDe(a - 864e5) ? "ontem" : dataCurta(t)) + " às " + hhmm(t);
+  };
+  /** horas → "36 min", "5 h", "1 dia", "13 dias" */
+  function duracao(h) {
+    const n = numero(h);
+    if (n === null || n < 0) return "";
+    if (n < 1) return Math.max(1, Math.round(n * 60)) + " min";
+    if (n < 24) return Math.floor(n) + " h";
+    const d = Math.floor(n / 24);
+    return d === 1 ? "1 dia" : d + " dias";
+  }
+  /** até quando o Kleber está de folga: "8h", ou "segunda, 8h" se não for amanhã */
+  function ateQuando(v) {
+    const t = quando(v);
+    if (t === null) return "8h";
+    const dia = diaDe(t), a = agora();
+    if (dia === diaDe(a) || dia === diaDe(a + 864e5)) return horaH(t);
+    return SEMANA[semanaDe(t)] + ", " + horaH(t);
+  }
+
+  // =====================================================================
+  //  ARRUMAR O QUE A SHEILA MANDOU (nada estranho quebra a página)
+  // =====================================================================
+  const NIVEIS = ["problema", "atencao", "info"];
+  const faseChave = (s) => semAcento(s);
+  function problemaDe(v) {
+    if (typeof v === "string" && v.trim()) {
+      const t = v.trim();
+      if (/^sem recorte/i.test(t)) return { texto: "Está no catálogo, mas sem a roupa recortada: não vai para a arara.", nivel: "info", quem: "kleber" };
+      if (/^precisa de foto nova/i.test(t)) return { texto: "O Kleber pediu uma foto nova desta peça.", nivel: "atencao", quem: "voce" };
+      return { texto: paraGente(t), nivel: "atencao" };
+    }
+    if (!ehObj(v)) return null;
+    const texto = str(v.texto) || str(v.motivo) || str(v.descricao);
+    if (!texto) return null;
+    return { texto, nivel: NIVEIS.includes(v.nivel) ? v.nivel : "atencao", quem: str(v.quem) };
+  }
+  function montar(bruto) {
+    const d = obj(bruto);
+    const links = { ...LINKS_PADRAO };
+    for (const [k, v] of Object.entries(obj(d.links))) { const u = linkSeguro(v); if (u) links[k] = u; }
+
+    // a equipe: só quem está no EQUIPE; quem existe e não veio fica "sem notícias"
+    const resp = new Map();
+    for (const e of lista(d.equipe)) if (ehObj(e) && typeof e.id === "string" && !resp.has(e.id)) resp.set(e.id, e);
+    const membros = EQUIPE.map((f) => {
+      if (!f.existe) return { ...f, estado: "vaga", extra: {} };
+      const r = resp.get(f.id);
+      if (!r) return { ...f, estado: "semnoticias", motivo: "A Sheila não mandou notícias desta sala.", hoje: null, visto: "", ultimo: null, extra: {}, semDados: true };
+      const extra = { ...obj(r.extra) };
+      for (const k of ["erro", "erroIA"]) if (typeof extra[k] === "string") extra[k] = paraGente(extra[k]);
+      if (ehObj(extra.telegram)) extra.telegram = { ...extra.telegram, erro: paraGente(extra.telegram.erro) };
+      return { ...f, estado: LUZ[r.estado] ? r.estado : "semnoticias", motivo: paraGente(r.motivo), hoje: numero(r.hoje), visto: str(r.visto),
+        ultimo: ehObj(r.ultimo) ? { ...r.ultimo, texto: paraGente(r.ultimo.texto) } : null, extra };
+    });
+    const porId = new Map(membros.map((m) => [m.id, m]));
+
+    // fases: total de cada uma e a sala onde a peça fica esperando
+    const salaDaFase = new Map(FASES.map((f) => [faseChave(f.id), f.espera]));
+    const nomeDaFase = new Map(FASES.map((f) => [faseChave(f.id), f.nome]));
+    const totais = new Map(), extras = [];
+    for (const f of lista(d.fases)) {
+      if (!ehObj(f) || !str(f.id)) continue;
+      const k = faseChave(f.id);
+      totais.set(k, numero(f.total));
+      if (k !== "esgotada" && porId.has(str(f.quem)) && porId.get(str(f.quem)).existe && !salaDaFase.has(k)) salaDaFase.set(k, str(f.quem));
+      if (!nomeDaFase.has(k)) { nomeDaFase.set(k, str(f.nome) || str(f.id)); extras.push(k); }
+    }
+
+    // peças
+    const pecas = [], vistas = new Set();
+    lista(d.pecas).forEach((p, i) => {
+      if (!ehObj(p)) return;
+      let codigo = str(p.codigo) || "?";
+      if (vistas.has(codigo)) return;
+      vistas.add(codigo);
+      const parada = ehObj(p.parada) ? { horas: numero(p.parada.horas), motivo: str(p.parada.motivo), quem: str(p.parada.quem) } : null;
+      const fase = faseChave(str(p.situacao));
+      pecas.push({
+        codigo, n: i, linha: numero(p.linha), fase, situacao: nomeDaFase.get(fase) || maiuscula(str(p.situacao)) || "—",
+        nome: str(p.nome), preco: numero(p.preco), chegou: str(p.chegou), quem: str(p.quem),
+        foto: imgSegura(p.foto), miniatura: imgSegura(p.miniatura),
+        parada: parada && (parada.motivo || parada.horas !== null) ? parada : null, problema: problemaDe(p.problema),
+      });
+    });
+    const pecaPor = new Map(pecas.map((p) => [p.codigo, p]));
+
+    // avisos (do mais grave para o mais leve) + quem da equipe está mal e não tem aviso
+    const avisos = [];
+    for (const a of lista(d.avisos)) {
+      if (!ehObj(a) || !str(a.texto)) continue;
+      avisos.push({ nivel: NIVEIS.includes(a.nivel) ? a.nivel : "info", quem: str(a.quem), peca: str(a.peca), texto: paraGente(a.texto), acao: str(a.acao), link: linkSeguro(a.link) });
+    }
+    // Sala com problema ou "precisa de você" e nenhum aviso sobre ela: a página cria um, para não sumir da lista.
+    // Conta como "já tem aviso": um aviso tão grave quanto a sala que é dela, que repete o motivo dela, ou que é
+    // para você e fala o nome dela (ex.: "Juliana quer usar a Sheila." com a Sheila em "precisa de você").
+    for (const m of membros) {
+      if (m.estado !== "problema" && m.estado !== "atencao") continue;
+      const grau = NIVEIS.indexOf(m.estado), motivo = normal(m.motivo), nome = normal(m.nome);
+      const temAviso = avisos.some((a) => {
+        if (NIVEIS.indexOf(a.nivel) > grau) return false;
+        const t = normal(a.texto);
+        return a.quem === m.id || (motivo.length > 8 && t.length > 8 && (t.includes(motivo) || motivo.includes(t)))
+          || (a.quem === "voce" && (" " + t + " ").includes(" " + nome + " "));
+      });
+      if (!temAviso) avisos.push({ nivel: m.estado, quem: m.id, peca: "", texto: m.nome + ": " + (m.motivo || LUZ[m.estado].toLowerCase()), acao: "", link: "", daSala: true });
+    }
+    avisos.sort((a, b) => NIVEIS.indexOf(a.nivel) - NIVEIS.indexOf(b.nivel));
+
+    // o diário (mais novo primeiro)
+    const atividade = [];
+    for (const l of lista(d.atividade)) {
+      if (!ehObj(l) || !str(l.texto)) continue;
+      atividade.push({ quando: str(l.quando), t: quando(l.quando), quem: str(l.quem), peca: str(l.peca), texto: paraGente(l.texto), tipo: ["ok", "aviso", "erro"].includes(l.tipo) ? l.tipo : "ok" });
+    }
+    atividade.sort((a, b) => (b.t ?? -Infinity) - (a.t ?? -Infinity));
+
+    const semana = lista(d.semana).filter((s) => ehObj(s) && /^\d{4}-\d{2}-\d{2}$/.test(str(s.dia)))
+      .map((s) => ({ dia: str(s.dia), chegaram: numero(s.chegaram), visitas: numero(s.visitas), pedidos: numero(s.pedidos), valor: numero(s.valor) }))
+      .sort((a, b) => (a.dia < b.dia ? -1 : 1)).slice(-7);
+
+    return { agora: str(d.agora), hoje: obj(d.hoje), membros, porId, totais, extras, salaDaFase, nomeDaFase, pecas, pecaPor, avisos, atividade: atividade.slice(0, 50), semana, links };
+  }
+
+  // =====================================================================
+  //  DESENHAR
+  // =====================================================================
+  let M = null;           // o escritório arrumado
+  let diarioTudo = false; // "ver tudo" no diário
+  let saberAberto = false; // "Só para saber" aberto pela pessoa
+  document.addEventListener("toggle", (e) => { if (e.target.matches && e.target.matches("details.saber")) saberAberto = e.target.open; }, true);
+  const poe = (el, html) => { if (el && el._html !== html) { el.innerHTML = html; el._html = html; } };
+  // peça esperando o Kleber de folga não está "parada": ela só espera ele voltar às 8h (sem vermelho)
+  const esperaFolga = (p) => !!p.parada && p.parada.quem === "kleber" && !!M && M.porId.get("kleber")?.estado === "folga";
+  const pecaParada = (p) => (!!p.parada && !esperaFolga(p)) || (!!p.problema && p.problema.nivel !== "info");
+  /** a sala onde a peça está: a de quem tem que resolver (se parou por causa de alguém da equipe) ou a da fase */
+  function salaDaPeca(p) {
+    const q = p.parada && p.parada.quem;
+    if (q && M.porId.has(q) && M.porId.get(q).existe) return q;
+    return M.salaDaFase.get(p.fase) || "";
+  }
+  const naEsteira = (p) => !["no catalogo", "esgotada"].includes(p.fase);
+  const quemNome = (id) => { const m = M && M.porId.get(id); return id === "voce" ? "você" : m ? m.nome : ""; };
+  function miniatura(p, cls = "") {
+    const src = p.foto || p.miniatura;
+    return src ? `<span class="mini ${cls}"><img src="${esc(src)}" alt="" loading="lazy" decoding="async"></span>`
+      : `<span class="mini sem ${cls}" aria-hidden="true">${icone("cabide", "")}</span>`;
+  }
+  const porQueParada = (p) => p.parada ? (p.parada.motivo || "parou") : p.problema ? p.problema.texto : "";
+  function rotuloPeca(p) {
+    const partes = ["Peça " + p.codigo + (p.nome ? ", " + p.nome : ""), p.situacao.toLowerCase()];
+    if (esperaFolga(p)) partes.push(p.parada.motivo || "esperando o Kleber");
+    else if (p.parada) partes.push("parada" + (duracao(p.parada.horas) ? " há " + duracao(p.parada.horas) : "") + (p.parada.motivo ? ": " + p.parada.motivo : ""));
+    else if (p.problema) partes.push(p.problema.texto);
+    return partes.join(", ") + ". Abrir a ficha da peça.";
+  }
+
+  function desenhar() {
+    const foco = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.chave : "";
+    const painel = $("#painel");
+    if (!painel.querySelector("#blocoAgora")) {
+      painel.innerHTML = `<section class="agora" id="blocoAgora" aria-labelledby="agoraTitulo"></section>
+        <section class="bloco" id="avisos" aria-labelledby="avisosTitulo"></section>
+        <section class="bloco" id="planta" aria-labelledby="plantaTitulo"></section>
+        <section class="bloco" id="esteiraPecas" aria-labelledby="esteiraTitulo"></section>
+        <div class="dupla"><section class="bloco" id="semana" aria-labelledby="semanaTitulo"></section><section class="bloco" id="diario" aria-labelledby="diarioTitulo"></section></div>
+        <section class="bloco" id="atalhos" aria-labelledby="atalhosTitulo"></section>`;
+    }
+    desenharAgora(); desenharAvisos(); desenharPlanta(); desenharEsteira(); desenharSemana(); desenharDiario(); desenharAtalhos();
+    if (fichaAberta) desenharFicha(fichaAberta, true);
+    tique();
+    if (foco) { const el = document.querySelector(`[data-chave="${CSS.escape(foco)}"]`); if (el && el !== document.activeElement) el.focus({ preventScroll: true }); }
+  }
+
+  // ---------------- Agora ----------------
+  function resumo() {
+    const problemas = M.avisos.filter((a) => a.nivel === "problema");
+    const atencoes = M.avisos.filter((a) => a.nivel === "atencao");
+    return { problemas, atencoes, estado: problemas.length ? "problema" : atencoes.length ? "atencao" : "ok" };
+  }
+  function desenharAgora() {
+    const r = resumo(), h = M.hoje;
+    const trabalhando = M.membros.filter((m) => m.estado === "trabalhando").map((m) => m.nome);
+    const folga = M.membros.filter((m) => m.estado === "folga");
+    const nada = !M.pecas.length && !M.atividade.length && ![...M.totais.values()].some((n) => n > 0);
+    let titulo, texto, mais = "";
+    if (r.estado === "problema") {
+      titulo = r.problemas.length === 1 ? "Tem um problema" : "Tem " + r.problemas.length + " problemas";
+      texto = r.problemas[0].texto;
+      if (r.problemas.length > 1) {
+        const outros = r.problemas.slice(1);
+        const nomes = [...new Set(outros.map((a) => M.porId.get(a.quem)).filter((m) => m && m.existe).map((m) => (m.id === "sheila" ? "a " : "o ") + m.nome))];
+        mais = nomes.length && outros.every((a) => M.porId.has(a.quem))
+          ? (outros.length === 1 ? "O outro problema é com " : "Os outros são com ") + junta(nomes) + "."
+          : "E mais " + plural(outros.length, "problema", "problemas") + " logo abaixo.";
+      }
+      if (r.atencoes.length) mais += (mais ? " " : "") + (r.atencoes.length === 1 ? "Também tem 1 coisa que precisa de você." : "Também tem " + r.atencoes.length + " coisas que precisam de você.");
+    } else if (r.estado === "atencao") {
+      titulo = r.atencoes.length === 1 ? "1 coisa precisa de você" : r.atencoes.length + " coisas precisam de você";
+      texto = r.atencoes[0].texto;
+      if (r.atencoes.length > 1) mais = "E mais " + (r.atencoes.length - 1) + " logo abaixo.";
+    } else if (nada) {
+      titulo = "Tudo pronto para começar";
+      texto = "Quando a primeira foto chegar na Sheila, a equipe começa a trabalhar.";
+    } else {
+      titulo = "Tudo certo";
+      texto = "Ninguém precisa de você agora.";
+      const extras = [];
+      if (trabalhando.length) extras.push("Trabalhando agora: " + junta(trabalhando) + ".");
+      for (const m of folga) extras.push("O " + m.nome + " está de folga até " + ateQuando(m.extra.proximaRonda) + ".");
+      mais = extras.join(" ");
+    }
+    const sinal = r.estado === "ok" ? "ok" : "alerta";
+    const n = (v) => inteiro(v);
+    const pedidos = numero(h.pedidos), valor = numero(h.valorPedidos);
+    const det = [numero(h.cadastradas), numero(h.fotos)];
+    const detalhe = det.some((n) => n > 0) || numero(h.esgotadas) > 0 ? [
+      det[0] !== null && plural(det[0], "cadastrada", "cadastradas"),
+      det[1] !== null && plural(det[1], "foto pronta", "fotos prontas"),
+      numero(h.esgotadas) > 0 && plural(numero(h.esgotadas), "esgotou", "esgotaram"),
+    ].filter(Boolean).join(" · ") : "";
+    const el = $("#blocoAgora");
+    el.className = "agora " + r.estado;
+    document.documentElement.dataset.estado = r.estado;
+    poe(el, `
+      <div class="agora-cabeca">
+        <span class="agora-icone${r.estado !== "ok" ? " pulsa" : ""}">${icone(sinal, "")}</span>
+        <div><h2 id="agoraTitulo">${esc(titulo)}</h2><p class="agora-txt">${esc(curto(texto, 180))}</p>${mais ? `<p class="agora-mais">${esc(mais)}</p>` : ""}</div>
+      </div>
+      ${r.estado !== "ok" ? `<a class="agora-acao" href="#avisos">Ver o que fazer ${icone("seta-b", "")}</a>` : ""}
+      <div class="hoje">
+        <p class="hoje-rot">Hoje</p>
+        <ul class="numeros">
+          <li><b>${n(h.chegaram)}</b><span>${numero(h.chegaram) === 1 ? "peça chegou" : "peças chegaram"}</span></li>
+          <li><b>${n(h.noCatalogo)}</b><span>entraram no catálogo</span></li>
+          <li><b>${n(h.visitas)}</b><span>${numero(h.visitas) === 1 ? "visita" : "visitas"} no catálogo</span></li>
+          <li><b>${n(h.pedidos)}</b><span>${pedidos === 1 ? "pedido" : "pedidos"} pelo WhatsApp</span>${valor ? `<span class="rs">${real(valor)}</span>` : ""}</li>
+        </ul>
+        ${detalhe ? `<p class="hoje-det">${esc(detalhe)}</p>` : ""}
+      </div>`);
+  }
+
+  // ---------------- Precisa de você ----------------
+  function botaoLink(link) {
+    if (!link) return "";
+    const rotulo = /docs\.google\.com/.test(link) ? "Abrir no quadro" : /t\.me\//.test(link) ? "Abrir a Sheila" : /github\.com/.test(link) ? "Ver no GitHub" : /github\.io\/catalogo/.test(link) ? "Ver o catálogo" : "Abrir";
+    return `<a class="bt" href="${esc(link)}" target="_blank" rel="noopener">${esc(rotulo)} ${icone("fora")}</a>`;
+  }
+  function htmlAviso(a, i) {
+    const m = M.porId.get(a.quem);
+    const de = a.quem === "voce" ? "para você" : m ? m.emoji + " " + m.nome : "";
+    const peca = a.peca && M.pecaPor.get(a.peca);
+    const bts = [botaoLink(a.link)];
+    if (peca) bts.push(`<button class="bt claro" data-peca="${esc(peca.codigo)}" data-chave="aviso-${i}-peca">Ver a peça ${esc(peca.codigo)}</button>`);
+    else if (m && m.existe) bts.push(`<button class="bt claro" data-func="${esc(m.id)}" data-chave="aviso-${i}-sala">Ver a sala ${m.id === "sheila" ? "da" : "do"} ${esc(m.nome)}</button>`);
+    return `<li class="aviso ${a.nivel}">
+      <p class="aviso-rot"><span class="pilula">${NIVEL[a.nivel]}</span>${de ? `<span class="de">${esc(de)}</span>` : ""}</p>
+      <p class="aviso-txt">${esc(a.texto)}</p>
+      ${a.acao ? `<p class="aviso-acao"><b>O que fazer</b>${esc(a.acao)}</p>` : ""}
+      ${bts.join("").trim() ? `<div class="bts">${bts.join("")}</div>` : ""}
+    </li>`;
+  }
+  function desenharAvisos() {
+    const fortes = M.avisos.filter((a) => a.nivel !== "info"), leves = M.avisos.filter((a) => a.nivel === "info");
+    const grave = fortes.some((a) => a.nivel === "problema");
+    poe($("#avisos"), `
+      <div class="bloco-cabeca"><h2 id="avisosTitulo">Precisa de você${fortes.length ? ` <span class="conta${grave ? " problema" : ""}">${fortes.length}</span>` : ""}</h2></div>
+      ${fortes.length ? `<ol class="avisos">${fortes.map(htmlAviso).join("")}</ol>` : `<p class="vazio-feliz">Nada precisa de você agora 🎉</p>`}
+      ${leves.length ? `<details class="saber"${saberAberto ? " open" : ""}><summary>Só para saber (${leves.length})</summary><ol class="avisos">${leves.map((a, i) => htmlAviso(a, "i" + i)).join("")}</ol></details>` : ""}`);
+  }
+
+  // ---------------- A planta ----------------
+  function pecasDaSala(id) {
+    return M.pecas.filter((p) => salaDaPeca(p) === id)
+      .sort((a, b) => (pecaParada(b) - pecaParada(a)) || ((b.parada?.horas ?? 0) - (a.parada?.horas ?? 0)) || ((quando(b.chegou) ?? 0) - (quando(a.chegou) ?? 0)));
+  }
+  function fichinhas(m, ps) {
+    const total = m.id === "vitrinista" ? Math.max(ps.length, numero(M.totais.get(faseChave("no catálogo"))) ?? 0) : ps.length;
+    const cabe = total > 3 ? 2 : 3;
+    const mostra = ps.slice(0, cabe);
+    let html = mostra.map((p) => `<button class="fichinha${pecaParada(p) ? " parada" : esperaFolga(p) ? " dorme" : ""}" data-peca="${esc(p.codigo)}" data-chave="sala-${m.id}-${esc(p.codigo)}" aria-label="${esc(rotuloPeca(p))}">${miniatura(p)}<span>${esc(p.codigo)}</span></button>`).join("");
+    if (total > mostra.length) html += `<button class="fichinha mais" data-func="${m.id}" data-chave="sala-${m.id}-mais" aria-label="Mais ${total - mostra.length} peças nesta sala. Abrir a ficha ${m.id === "sheila" ? "da" : "do"} ${esc(m.nome)}.">+${total - mostra.length}<small>peças</small></button>`;
+    return html;
+  }
+  function cenaDe(m) {
+    const t = m.estado === "trabalhando";
+    let html = `<span class="tapete"></span>`;
+    if (m.id === "sheila") html += `<span class="canto">🪴</span><span class="avatar">${m.emoji}</span><span class="mesa balcao"></span><span class="prop d tel">☎️</span><span class="ondas"></span><span class="ondas"></span>${t ? "" : `<span class="prop e">☕</span>`}`;
+    else if (m.id === "carlao") html += `<span class="canto">🗂️</span><span class="avatar">${m.emoji}</span><span class="mesa"></span><span class="prop d teclado">💻</span>${t ? `<span class="digitando"><i></i><i></i><i></i></span>` : `<span class="prop e">☕</span>`}`;
+    else if (m.id === "kleber") html += `<span class="fundo-foto"></span><span class="luz-estudio"></span><span class="avatar">${m.emoji}</span><span class="mesa"></span><span class="prop e">👗</span><span class="flash"></span>`;
+    else if (m.id === "vitrinista") html += `<span class="canto">🛍️</span><span class="avatar">${m.emoji}</span><span class="vitrine-mini"><span>👗</span><span>👚</span><span>👖</span></span><span class="lampadas">${"<i></i>".repeat(7)}</span>`;
+    else html += `<span class="avatar">${m.emoji}</span><span class="mesa"></span>`;
+    if (m.estado === "atencao" || m.estado === "problema") html += `<span class="selo-estado">!</span>`;
+    if (m.estado === "semnoticias") html += `<span class="selo-estado">?</span>`;
+    if (m.estado === "folga") html += `<span class="lua">🌙</span><span class="zzz">z z z</span>`;
+    return html;
+  }
+  const luzTexto = (m) => (m.estado === "folga" ? "De folga até " + ateQuando(m.extra.proximaRonda) : m.estado === "vaga" ? "Vaga aberta (" + m.etapa + ")" : LUZ[m.estado] || "—");
+  /** o motivo da luz; se ele só repete a luz ("Tudo certo"), mostra a última coisa que a pessoa fez */
+  function motivoHtml(m) {
+    const mot = m.motivo || "";
+    if (mot && normal(mot) !== normal(luzTexto(m))) return esc(mot);
+    const u = m.ultimo, t = u && str(u.texto);
+    if (t) return esc("Por último: " + t) + (quando(u.quando) !== null ? ` · <span data-rel="${esc(str(u.quando))}"></span>` : "");
+    return esc(mot || "—");
+  }
+  const htmlLuz = (m) => `<span class="luz ${m.estado === "vaga" ? "aberta" : m.estado}"><i></i>${esc(luzTexto(m))}</span>`;
+  function htmlSala(m) {
+    const ps = pecasDaSala(m.id), paradas = ps.filter(pecaParada).length;
+    const hoje = numero(m.hoje);
+    const rotulo = [m.sala + ": " + m.nome + (m.papel ? ", " + m.papel : ""), luzTexto(m), m.motivo, hoje !== null ? plural(hoje, "coisa feita hoje", "coisas feitas hoje") : "",
+      ps.length ? plural(ps.length, "peça na sala", "peças na sala") + (paradas ? ", " + plural(paradas, "parada", "paradas") : "") : "", "Abrir a ficha."].filter(Boolean).join(". ").replace(/\.\./g, ".");
+    return `<div class="sala estado-${m.estado}" data-id="${m.id}">
+      <button class="sala-bt" data-func="${m.id}" data-chave="sala-${m.id}" aria-label="${esc(rotulo)}"></button>
+      <div class="sala-topo" aria-hidden="true"><span class="fitinha">${esc(m.sala)}</span>${htmlLuz(m)}</div>
+      <div class="cena" aria-hidden="true">${cenaDe(m)}</div>
+      <span class="porta" aria-hidden="true"></span>
+      <div class="sala-info" aria-hidden="true">
+        <p class="sala-nome"><b>${esc(m.nome)}</b> · ${esc(m.papel)}${hoje !== null ? `<span class="sala-hoje">${hoje} hoje</span>` : ""}</p>
+        <p class="sala-motivo">${motivoHtml(m)}</p>
+      </div>
+      <div class="bandeja">${fichinhas(m, ps)}</div>
+    </div>`;
+  }
+  function htmlVaga(m) {
+    const rotulo = `${m.sala}: vaga aberta (${m.etapa}). ${m.nome}: ${m.curto}. Abrir a ficha.`;
+    return `<div class="vaga" data-id="${m.id}">
+      <button class="sala-bt" data-func="${m.id}" data-chave="sala-${m.id}" aria-label="${esc(rotulo)}"></button>
+      <span class="fitinha clara" aria-hidden="true">${esc(m.sala)}</span>
+      <span class="placa" aria-hidden="true"><b>Vaga aberta</b><small>${esc(maiuscula(m.etapa))}</small></span>
+      <span class="vaga-mesa" aria-hidden="true"><span class="cadeira">🪑</span><span class="fantasma">${m.emoji}</span></span>
+      <p class="vaga-nome" aria-hidden="true"><b>${esc(m.nome)}</b>${esc(m.curto)}</p>
+    </div>`;
+  }
+  function desenharPlanta() {
+    const terreo = M.membros.filter((m) => m.existe), obras = M.membros.filter((m) => !m.existe);
+    const anda = terreo.some((m) => m.estado === "trabalhando");
+    poe($("#planta"), `
+      <div class="bloco-cabeca"><div><h2 id="plantaTitulo">O escritório</h2><p class="bloco-sub">Toque numa sala para ver a ficha de quem trabalha nela.</p></div></div>
+      <div class="predio">
+        <div class="andar">
+          <p class="andar-rot"><span class="andar-num" aria-hidden="true">T</span>Térreo · Catálogo <small>a esteira leva as peças de sala em sala</small></p>
+          <div class="terreo"><div class="esteira${anda ? " anda" : ""}" aria-hidden="true"></div>${terreo.map(htmlSala).join("")}</div>
+        </div>
+        ${obras.length ? `<div class="andar">
+          <p class="andar-rot"><span class="andar-num" aria-hidden="true">1</span>1º andar · Conteúdo <span class="em-obras">em obras</span></p>
+          <div class="obras">${obras.map(htmlVaga).join("")}</div>
+        </div>` : ""}
+      </div>`);
+  }
+
+  // ---------------- A esteira das peças ----------------
+  function htmlPecaLinha(p, onde) {
+    const dorme = esperaFolga(p), motivo = porQueParada(p);
+    const tempo = p.parada && !dorme && duracao(p.parada.horas) ? "Parada há " + duracao(p.parada.horas) : "";
+    const det = [p.situacao, p.chegou ? `chegou <span data-rel="${esc(p.chegou)}"></span>` : "", p.quem ? "mandou " + esc(p.quem) : ""].filter(Boolean).join(" · ");
+    const cls = pecaParada(p) ? (p.parada && !dorme ? " parada" : " problema") : "";
+    const em = dorme ? `<em class="calmo">🌙 ${esc(maiuscula(motivo))}</em>` : motivo || tempo ? `<em>${esc(maiuscula([tempo, motivo].filter(Boolean).join(": ")))}</em>` : "";
+    return `<li><button class="peca-linha${cls}" data-peca="${esc(p.codigo)}" data-chave="${onde}-${esc(p.codigo)}">
+      ${miniatura(p)}
+      <span><b><span class="cod">${esc(p.codigo)}</span>${esc(p.nome || "Ainda sem nome")}${p.preco ? " · " + real(p.preco) : ""}</b>
+      <small>${det}</small>
+      ${em}</span>
+      ${icone("seta-d", "")}</button></li>`;
+  }
+  function desenharEsteira() {
+    const andamento = M.pecas.filter((p) => naEsteira(p) || pecaParada(p));
+    const paradas = andamento.filter(pecaParada).sort((a, b) => (b.parada?.horas ?? 0) - (a.parada?.horas ?? 0));
+    const caminho = andamento.filter((p) => !pecaParada(p)).sort((a, b) => (quando(b.chegou) ?? 0) - (quando(a.chegou) ?? 0));
+    const noCat = M.pecas.filter((p) => p.fase === faseChave("no catálogo") && !pecaParada(p)).sort((a, b) => (quando(b.chegou) ?? 0) - (quando(a.chegou) ?? 0)).slice(0, 12);
+    const fases = FASES.map((f) => {
+      const k = faseChave(f.id), total = M.totais.get(k);
+      const temParada = M.pecas.some((p) => p.fase === k && pecaParada(p));
+      return `<li class="fase${temParada ? " tem-parada" : ""}"><b>${total === undefined || total === null ? "—" : inteiro(total)}</b><span>${esc(f.nome)}</span><small>${esc(f.onde)}</small></li>`;
+    }).join("");
+    const esg = M.totais.get(faseChave("esgotada"));
+    const outras = M.extras.filter((k) => k !== faseChave("esgotada")).map((k) => inteiro(M.totais.get(k)) + " " + M.nomeDaFase.get(k).toLowerCase());
+    const rodapeFases = [esg !== undefined && esg !== null ? plural(numero(esg), "peça esgotada", "peças esgotadas") + " (fora do catálogo)" : "", ...outras].filter(Boolean).join(" · ");
+    poe($("#esteiraPecas"), `
+      <div class="bloco-cabeca"><div><h2 id="esteiraTitulo">Esteira das peças</h2><p class="bloco-sub">Onde cada peça está agora, da Recepção até a Vitrine.</p></div></div>
+      <ol class="fases" aria-label="Peças em cada fase">${fases}</ol>
+      ${rodapeFases ? `<p class="fases-extra">${esc(rodapeFases)}</p>` : ""}
+      ${paradas.length ? `<h3>Paradas (${paradas.length})</h3><ul class="lista">${paradas.map((p) => htmlPecaLinha(p, "parada")).join("")}</ul>`
+        : M.pecas.length ? `<h3>Paradas</h3><p class="vazio-feliz">Nenhuma peça parada 🎉</p>` : ""}
+      ${caminho.length ? `<h3>No caminho (${caminho.length})</h3><ul class="lista">${caminho.map((p) => htmlPecaLinha(p, "caminho")).join("")}</ul>` : ""}
+      ${noCat.length ? `<h3>Últimas que entraram no catálogo</h3><ul class="grade-cat">${noCat.map((p) => `<li><button class="foto-cat" data-peca="${esc(p.codigo)}" data-chave="cat-${esc(p.codigo)}" aria-label="${esc(rotuloPeca(p))}">${miniatura(p)}<span>${esc(p.codigo)}</span>${p.preco ? `<small>${real(p.preco)}</small>` : ""}</button></li>`).join("")}</ul>` : ""}
+      ${!M.pecas.length ? `<p class="vazio-calmo">Nenhuma peça por aqui ainda. Quando chegar a primeira foto, ela aparece na esteira.</p>` : ""}`);
+  }
+
+  // ---------------- Vitrine da semana ----------------
+  function desenharSemana() {
+    const s = M.semana;
+    const soma = (k) => s.reduce((t, d) => t + (d[k] || 0), 0);
+    const maior = Math.max(1, ...s.map((d) => d.visitas || 0));
+    const hojeDia = diaDe(agora());
+    const barras = s.map((d) => {
+      const t = Date.parse(d.dia + "T12:00:00-03:00"), ehHoje = d.dia === hojeDia;
+      const nome = ehHoje ? "hoje" : SEMANA[semanaDe(t)].slice(0, 3);
+      const v = d.visitas || 0, p = d.pedidos || 0;
+      const desc = `${ehHoje ? "Hoje" : maiuscula(SEMANA[semanaDe(t)])}, ${dataCurta(t)}: ${plural(v, "visita", "visitas")}, ${plural(p, "pedido", "pedidos")}${d.valor ? " (" + real(d.valor) + ")" : ""}${d.chegaram ? ", " + plural(d.chegaram, "peça chegou", "peças chegaram") : ""}.`;
+      return `<li class="barra${ehHoje ? " hoje" : ""}"><span class="oculto">${esc(desc)}</span>
+        <span class="ped" aria-hidden="true">${p ? CORACAO.replace("<svg", '<svg class="coracao"') + p : ""}</span>
+        <span class="num" aria-hidden="true">${d.visitas === null ? "—" : v}</span>
+        <span class="pau" aria-hidden="true" style="height:${Math.round((v / maior) * 100)}px"></span>
+        <span class="dia" aria-hidden="true">${nome}</span></li>`;
+    }).join("");
+    const pedidos = soma("pedidos"), valor = soma("valor"), visitas = soma("visitas"), chegaram = soma("chegaram");
+    poe($("#semana"), `
+      <div class="bloco-cabeca"><div><h2 id="semanaTitulo">Vitrine da semana</h2><p class="bloco-sub">Visitas no catálogo e pedidos enviados pelo catálogo.</p></div></div>
+      <div class="semana">
+        ${s.length ? `<p class="semana-total"><span><b>${visitas.toLocaleString("pt-BR")}</b> ${visitas === 1 ? "visita" : "visitas"}</span><span><b>${pedidos}</b> ${pedidos === 1 ? "pedido enviado" : "pedidos enviados"}</span>${valor ? `<span class="rs"><b>${real(valor)}</b> em pedidos</span>` : ""}${chegaram ? `<span><b>${chegaram}</b> ${chegaram === 1 ? "peça nova" : "peças novas"}</span>` : ""}</p>
+        <ol class="barras" aria-label="Os últimos 7 dias">${barras}</ol>
+        <p class="legenda"><span><i></i>visitas</span><span>${CORACAO.replace("<svg", '<svg class="coracao"')}pedidos pelo WhatsApp</span></p>
+        ${!visitas && !pedidos ? `<p class="bloco-sub">Ainda sem visitas nesta semana. Quando o link estiver na bio do Instagram, elas aparecem aqui.</p>` : ""}`
+        : `<p class="vazio-calmo" style="border:0">Ainda não tem números desta semana.</p>`}
+      </div>`);
+  }
+
+  // ---------------- O que aconteceu ----------------
+  function htmlLinhaDiario(l, comDia) {
+    const m = M.porId.get(l.quem);
+    const nome = m ? m.nome : l.quem ? maiuscula(l.quem) : "";
+    const peca = l.peca && M.pecaPor.get(l.peca);
+    const chip = l.peca ? (peca ? ` <button class="chip-peca" data-peca="${esc(peca.codigo)}" data-chave="diario-${esc(l.peca)}-${l.t}">${esc(l.peca)}</button>` : ` <span class="chip-peca">${esc(l.peca)}</span>`) : "";
+    const marca = l.tipo === "aviso" ? `<span class="marca-t" aria-label="aviso">!</span>` : l.tipo === "erro" ? `<span class="marca-t" aria-label="erro">✕</span>` : "";
+    const hora = l.t === null ? "—" : comDia ? (diaDe(l.t) === diaDe(agora()) ? "hoje " : dataCurta(l.t) + " ") + hhmm(l.t) : hhmm(l.t);
+    return `<li class="linha-d ${l.tipo}-d"><time${l.t !== null ? ` datetime="${new Date(l.t).toISOString()}"` : ""}>${hora}</time>${comDia ? "" : `<span class="quem-e" aria-hidden="true">${m ? m.emoji : "🤖"}</span>`}
+      <span class="txt">${!comDia && nome ? `<b class="quem-n">${esc(nome)}<span class="oculto">:</span></b>` : ""}${marca}${esc(maiuscula(l.texto))}${chip}</span></li>`;
+  }
+  function desenharDiario() {
+    const todas = M.atividade, mostra = diarioTudo ? todas : todas.slice(0, 12);
+    const grupos = [];
+    for (const l of mostra) {
+      const dia = l.t === null ? "?" : diaDe(l.t);
+      if (!grupos.length || grupos[grupos.length - 1].dia !== dia) grupos.push({ dia, t: l.t, linhas: [] });
+      grupos[grupos.length - 1].linhas.push(l);
+    }
+    const a = agora();
+    const titulo = (g) => g.dia === "?" ? "Sem data" : g.dia === diaDe(a) ? "Hoje" : g.dia === diaDe(a - 864e5) ? "Ontem" : maiuscula(SEMANA[semanaDe(g.t)]) + ", " + dataCurta(g.t);
+    poe($("#diario"), `
+      <div class="bloco-cabeca"><div><h2 id="diarioTitulo">O que aconteceu</h2><p class="bloco-sub">O diário da equipe, do mais novo para o mais velho.</p></div></div>
+      <div class="diario">
+        ${todas.length ? grupos.map((g) => `<p class="dia-rot">${esc(titulo(g))}</p><ul class="linhas">${g.linhas.map((l) => htmlLinhaDiario(l)).join("")}</ul>`).join("")
+          : `<p class="vazio-calmo" style="border:0">Ainda não aconteceu nada por aqui. O diário começa quando a Sheila receber a primeira foto.</p>`}
+        ${todas.length > 12 ? `<button class="mais-diario" id="maisDiario" data-chave="mais-diario" aria-expanded="${diarioTudo}">${diarioTudo ? "Mostrar menos" : "Ver tudo (" + todas.length + ")"}</button>` : ""}
+      </div>`);
+  }
+
+  // ---------------- Atalhos ----------------
+  function desenharAtalhos() {
+    const L = M.links;
+    const item = (link, e, titulo, sub) => link ? `<li><a class="atalho" href="${esc(link)}" target="_blank" rel="noopener"><span class="e" aria-hidden="true">${e}</span><b>${titulo}</b><small>${sub}</small></a></li>`
+      : `<li><span class="atalho off"><span class="e" aria-hidden="true">${e}</span><b>${titulo}</b><small>ainda sem o link</small></span></li>`;
+    poe($("#atalhos"), `
+      <div class="bloco-cabeca"><h2 id="atalhosTitulo">Atalhos</h2></div>
+      <ul class="atalhos">
+        ${item(L.quadro, "📋", "Quadro", "a planilha com todas as peças")}
+        ${item(L.catalogo, "🪟", "Catálogo", "o que as clientes veem")}
+        ${item(L.sheila, "🛎️", "Sheila", "abrir a conversa no Telegram")}
+        ${item(L.kleber, "📸", "Kleber", "o robô das fotos no GitHub")}
+      </ul>`);
+  }
+
+  // ---------------- Os tempos ("há 5 min") se atualizam sozinhos ----------------
+  function tique() {
+    document.querySelectorAll("[data-rel]").forEach((el) => { const t = relativo(el.dataset.rel); if (el.textContent !== t) el.textContent = t; });
+    document.querySelectorAll("[data-futuro]").forEach((el) => { const t = futuro(el.dataset.futuro); if (el.textContent !== t) el.textContent = t; });
+    mostrarAtualizado();
+  }
+
+  // =====================================================================
+  //  AS FICHAS (funcionário e peça)
+  // =====================================================================
+  let fichaAberta = null, voltarPara = null;
+  const ficha = $("#ficha");
+  function abrirFicha(alvo) {
+    if (!M) return;
+    voltarPara = document.activeElement && document.activeElement !== document.body ? document.activeElement.dataset.chave || document.activeElement : null;
+    fichaAberta = alvo;
+    desenharFicha(alvo);
+    if (!ficha.open) ficha.showModal();
+    $("#fichaCorpo").scrollTop = 0;
+    const titulo = $("#fichaTitulo");
+    if (titulo) titulo.focus({ preventScroll: true });
+  }
+  function desenharFicha(alvo, deNovo) {
+    const corpo = $("#fichaCorpo"), rolou = corpo.scrollTop;
+    let topo = "", html = "";
+    if (alvo.tipo === "func") {
+      const m = M.porId.get(alvo.id);
+      if (!m) { ficha.close(); return; }
+      [topo, html] = m.existe ? fichaFuncionario(m) : fichaVaga(m);
+    } else {
+      const p = M.pecaPor.get(alvo.id);
+      if (!p) { if (deNovo) { topo = topoFicha(`<span class="mini sem" aria-hidden="true">${icone("cabide", "")}</span>`, "Peça " + esc(alvo.id), "não está mais na lista"); html = `<p class="faz-txt">Essa peça saiu da lista do escritório (talvez já esteja no catálogo há mais tempo).</p>`; } else return; }
+      else [topo, html] = fichaPeca(p);
+    }
+    poe($("#fichaTopo"), topo);
+    poe(corpo, html);
+    if (deNovo) corpo.scrollTop = rolou;
+    tique();
+  }
+  const topoFicha = (lado, titulo, sub) => `${lado}<div><h2 id="fichaTitulo" tabindex="-1" autofocus>${titulo}</h2><p>${sub}</p></div><button class="fechar" data-fechar aria-label="Fechar a ficha">${icone("x")}</button>`;
+  function linhasDe(pares) {
+    const bons = pares.filter(Boolean);
+    return bons.length ? `<dl class="dados">${bons.map(([k, v, cls]) => `<div><dt>${esc(k)}</dt><dd${cls ? ` class="${cls}"` : ""}>${v}</dd></div>`).join("")}</dl>` : "";
+  }
+  function dadosDe(m) {
+    const x = m.extra, v = (n) => esc(inteiro(n));
+    const pares = [["Coisas feitas hoje", v(m.hoje)], ["Último sinal de vida", m.visto ? `<span data-rel="${esc(m.visto)}"></span>` : "—"]];
+    if (m.id === "sheila") {
+      const tg = obj(x.telegram);
+      const ligacao = tg.ok === true ? ["funcionando", "bom"] : tg.ok === false ? ["com erro" + (str(tg.erro) ? ": " + esc(curto(str(tg.erro), 150)) : "") + (quando(tg.erroQuando) !== null ? ` (<span data-rel="${esc(tg.erroQuando)}"></span>)` : ""), "ruim"] : ["—", ""];
+      pares.push(["Ligação com o Telegram", ligacao[0], ligacao[1]], ["Mensagens esperando", v(tg.pendentes)], ["Pessoas que usam a Sheila", v(x.pessoas)], ["Pedidos para usar", v(x.pedidosParaUsar)], ["Peças abertas na conversa", v(x.pecasAbertas)]);
+    } else if (m.id === "carlao") {
+      pares.push(["Cadastros hoje", v(x.cadastrosHoje)], ["A IA do Google", str(x.erroIA) ? "com erro: " + esc(curto(str(x.erroIA), 150)) : "funcionando", str(x.erroIA) ? "ruim" : "bom"]);
+    } else if (m.id === "kleber") {
+      pares.push(["Fotos hoje", v(x.fotosHoje)], ["Peças na fila", v(x.fila)], ["Horário", esc(str(x.horario) || "—")],
+        ["Agora", typeof x.trabalhaAgora === "boolean" ? (x.trabalhaAgora ? "no horário de trabalho" : "fora do horário") : "—"],
+        ["Próxima ronda", quando(x.proximaRonda) !== null ? `<span data-futuro="${esc(x.proximaRonda)}"></span>` : "—"]);
+      if (str(x.erro)) pares.push(["Último erro", esc(curto(str(x.erro), 150)), "ruim"]);
+    } else if (m.id === "vitrinista") {
+      pares.push(["Peças no catálogo", v(x.noCatalogo)], ["Na arara (novidades)", v(x.naArara)], ["Visitas hoje", v(x.visitasHoje)],
+        ["Pedidos hoje", v(x.pedidosHoje) + (numero(x.valorHoje) ? " · " + real(x.valorHoje) : "")]);
+    }
+    return linhasDe(pares);
+  }
+  function linkDaSala(m) {
+    const L = M.links;
+    return { sheila: [L.sheila, "Abrir a Sheila no Telegram"], quadro: [L.quadro, "Abrir o quadro"], kleber: [L.kleber, "Ver o Kleber no GitHub"], catalogo: [L.catalogo, "Ver o catálogo"] }[m.atalho] || ["", ""];
+  }
+  function fichaFuncionario(m) {
+    const ps = M.pecas.filter((p) => salaDaPeca(p) === m.id);
+    const feitos = M.atividade.filter((l) => l.quem === m.id).slice(0, 8);
+    const [link, rot] = linkDaSala(m);
+    const cores = { trabalhando: "verde", pronta: "verde", atencao: "ambar", problema: "vermelho", folga: "apagada", semnoticias: "apagada" };
+    const c = cores[m.estado] || "apagada";
+    const topo = topoFicha(`<span class="avatar estado-${m.estado}" aria-hidden="true">${m.emoji}</span>`, esc(m.nome), esc(maiuscula(m.papel || "")) + " · sala: " + esc(m.sala));
+    const html = `
+      <div class="estado-caixa" style="--l-fundo: var(--${c}-fundo)">${htmlLuz(m)}<p>${motivoHtml(m)}</p></div>
+      <h3>O que faz</h3><p class="faz-txt">${esc(m.faz)}</p>
+      <h3>Hoje</h3>${dadosDe(m)}
+      <h3>As últimas coisas que fez</h3>
+      ${feitos.length ? `<ul class="linhas">${feitos.map((l) => htmlLinhaDiario(l, true)).join("")}</ul>` : `<p class="faz-txt" style="color:var(--suave)">Nada anotado no diário ainda.</p>`}
+      <h3>Peças com ${m.id === "sheila" ? "ela" : m.id === "vitrinista" ? "a Vitrine" : "ele"}</h3>
+      ${ps.length ? `<ul class="lista">${ps.slice(0, 12).map((p) => htmlPecaLinha(p, "ficha")).join("")}</ul>${ps.length > 12 ? `<p class="bloco-sub">E mais ${ps.length - 12}.</p>` : ""}` : `<p class="faz-txt" style="color:var(--suave)">Nenhuma peça aqui agora.</p>`}
+      ${link ? `<div class="bts"><a class="bt" href="${esc(link)}" target="_blank" rel="noopener">${esc(rot)} ${icone("fora")}</a></div>` : ""}`;
+    return [topo, html];
+  }
+  function fichaVaga(m) {
+    const topo = topoFicha(`<span class="avatar estado-semnoticias" aria-hidden="true" style="filter:grayscale(1)">${m.emoji}</span>`, esc(m.nome), "sala: " + esc(m.sala) + " · vaga aberta");
+    const etapa = m.etapa === "depois" ? "Fica para depois, se vocês quiserem (está no fim do plano)." : `Chega na <b>${esc(m.etapa)}</b> do plano, na parte de conteúdo para o Instagram.`;
+    const html = `
+      <div class="vaga vaga-ficha" aria-hidden="true"><span class="fitinha clara">${esc(m.sala)}</span><span class="placa"><b>Vaga aberta</b><small>${esc(maiuscula(m.etapa))}</small></span>
+        <span class="vaga-mesa"><span class="cadeira">🪑</span><span class="fantasma">${m.emoji}</span></span></div>
+      <p class="oculto">${esc(luzTexto(m))}</p>
+      <h3>O que vai fazer</h3><p class="faz-txt">${esc(m.faz)}</p>
+      <h3>Quando chega</h3><p class="quando-chega">${etapa} Quando ${m.id === "agenda" ? "ela começar" : "ele começar"}, esta sala acende sozinha aqui no escritório.</p>`;
+    return [topo, html];
+  }
+  function linkDaPeca(p) {
+    const aviso = M.avisos.find((a) => a.peca === p.codigo && a.link);
+    if (aviso) return aviso.link;
+    const q = M.links.quadro;
+    if (!q) return "";
+    return p.linha && /#gid=\d+/.test(q) && !/range=/.test(q) ? q + "&range=A" + Math.round(p.linha) : q;
+  }
+  function fichaPeca(p) {
+    const avisos = M.avisos.filter((a) => a.peca === p.codigo);
+    const acao = avisos.find((a) => a.acao);
+    const ordem = FASES.map((f) => faseChave(f.id)), aqui = ordem.indexOf(p.fase);
+    const passos = FASES.map((f, i) => `<li class="${aqui >= 0 && i < aqui ? "feito" : i === aqui ? "aqui" + (pecaParada(p) ? " parada" : "") : ""}">${esc(f.nome)}</li>`).join("");
+    const quemResolve = p.parada && p.parada.quem ? (p.parada.quem === "voce" ? "Quem resolve: você" : M.porId.get(p.parada.quem) ? "Quem resolve: " + (p.parada.quem === "sheila" ? "a " : "o ") + M.porId.get(p.parada.quem).nome : "") : "";
+    const link = linkDaPeca(p), noCatalogo = p.fase === faseChave("no catálogo");
+    const topo = topoFicha(miniatura(p), "Peça " + esc(p.codigo), esc(p.nome || "Ainda sem nome") + (p.preco ? " · " + real(p.preco) : ""));
+    const src = p.foto || p.miniatura;
+    const html = `
+      ${src ? `<span class="mini foto-grande"><img src="${esc(src)}" alt="${p.foto ? "Foto do catálogo da peça " + esc(p.codigo) : "Foto que chegou da peça " + esc(p.codigo)}"></span>` : ""}
+      <ol class="passos-peca" aria-label="Caminho da peça">${passos}</ol>
+      ${aqui < 0 ? `<p class="bloco-sub" style="text-align:center">Situação no quadro: ${esc(p.situacao)}</p>` : ""}
+      ${p.parada && esperaFolga(p) ? `<div class="caixa-parada info"><b>🌙 ${esc(maiuscula(p.parada.motivo || "esperando o Kleber"))}</b><span>Não precisa fazer nada: é só esperar ele voltar.</span></div>`
+        : p.parada ? `<div class="caixa-parada"><b>Parada${duracao(p.parada.horas) ? " há " + duracao(p.parada.horas) : ""}${p.parada.motivo ? ": " + esc(p.parada.motivo) : ""}</b>${quemResolve ? `<span>${esc(quemResolve)}</span>` : ""}</div>` : ""}
+      ${p.problema && !(p.parada && (normal(p.problema.texto).includes(normal(p.parada.motivo)) || normal(p.parada.motivo).includes(normal(p.problema.texto))))
+        ? `<div class="caixa-parada ${p.problema.nivel === "info" ? "info" : "leve"}"><b>${esc(p.problema.texto)}</b></div>` : ""}
+      ${acao ? `<h3>O que fazer</h3><p class="aviso-acao">${esc(acao.acao)}</p>` : ""}
+      <h3>Sobre a peça</h3>
+      ${linhasDe([["Situação", esc(p.situacao)], ["Nome", esc(p.nome || "—")], ["Preço", p.preco ? real(p.preco) : "—"], ["Quem mandou", esc(p.quem || "—")],
+        ["Chegou", p.chegou && quando(p.chegou) !== null ? esc(dataHora(p.chegou)) + ` (<span data-rel="${esc(p.chegou)}"></span>)` : "—"], ["Linha no quadro", p.linha ? inteiro(p.linha) : "—"]])}
+      <div class="bts">${link ? `<a class="bt" href="${esc(link)}" target="_blank" rel="noopener">Ver no quadro ${icone("fora")}</a>` : ""}${noCatalogo && M.links.catalogo ? `<a class="bt claro" href="${esc(M.links.catalogo + "#" + p.codigo)}" target="_blank" rel="noopener">Ver no catálogo ${icone("fora")}</a>` : ""}</div>`;
+    return [topo, html];
+  }
+  ficha.addEventListener("click", (e) => { if (e.target === ficha || e.target.closest("[data-fechar]")) ficha.close(); });
+  ficha.addEventListener("close", () => {
+    fichaAberta = null;
+    const alvo = typeof voltarPara === "string" ? document.querySelector(`[data-chave="${CSS.escape(voltarPara)}"]`) : voltarPara;
+    if (alvo && alvo.isConnected) alvo.focus({ preventScroll: true });
+    voltarPara = null;
+  });
+
+  // cliques: salas, peças, diário
+  document.addEventListener("click", (e) => {
+    const f = e.target.closest("[data-func]"), p = e.target.closest("[data-peca]");
+    if (p) { e.preventDefault(); abrirFicha({ tipo: "peca", id: p.dataset.peca }); return; }
+    if (f) { e.preventDefault(); abrirFicha({ tipo: "func", id: f.dataset.func }); return; }
+    if (e.target.closest("#maisDiario")) { diarioTudo = !diarioTudo; desenharDiario(); tique(); $("#maisDiario")?.focus({ preventScroll: true }); }
+  });
+  // foto que não carregou: vira o cabide
+  document.addEventListener("error", (e) => {
+    const img = e.target;
+    if (img.tagName !== "IMG" || !img.parentElement || !img.parentElement.classList.contains("mini")) return;
+    const caixa = img.parentElement;
+    caixa.classList.add("sem");
+    caixa.setAttribute("aria-hidden", "true");
+    caixa.innerHTML = icone("cabide", "");
+  }, true);
+
+  // =====================================================================
+  //  A CHAVE E O CADEADO
+  // =====================================================================
+  const chaveValida = (t) => (/^[A-Za-z0-9]{16,128}$/.test(t || "") ? t : "");
+  function chaveDoTexto(t) {
+    const s = String(t || "").trim();
+    const m = s.match(/[#&?]chave=([A-Za-z0-9]{16,128})(?![A-Za-z0-9])/);
+    return m ? m[1] : chaveValida(s);
+  }
+  const semHash = () => location.pathname + location.search;
+  const porNoEndereco = (c) => { try { history.replaceState(null, "", semHash() + "#chave=" + c); } catch (e) {} };
+  const tirarDoEndereco = () => { try { history.replaceState(null, "", semHash()); } catch (e) {} };
+  let porQueTrancou = "novo";
+  /** A chave vem no #chave= do link e fica guardada no celular. O #chave= fica no endereço (para a Tela de Início). */
+  function lerChave() {
+    const doLink = chaveValida(new URLSearchParams(location.hash.slice(1)).get("chave") || "");
+    const guardada = chaveValida(ls.ler(GUARDA.chave)), recusada = ls.ler(GUARDA.recusada);
+    if (doLink && doLink !== recusada) {
+      if (doLink !== guardada) { ls.por(GUARDA.chave, doLink); ls.tirar(GUARDA.ultimo); }
+      return doLink;
+    }
+    // link velho (de um atalho antigo na Tela de Início): usa a chave nova guardada, se tiver
+    if (guardada && guardada !== recusada) { porNoEndereco(guardada); return guardada; }
+    // a Sheila já recusou esta chave uma vez: pergunta de novo (ela pode ter tropeçado). Se recusar de novo, tranca.
+    if (doLink) return doLink;
+    if (location.hash.includes("chave=")) porQueTrancou = "incompleto";
+    return "";
+  }
+  function trancar(motivo) {
+    porQueTrancou = motivo || porQueTrancou;
+    pararRelogios();
+    $("#app").hidden = true;
+    $("#cadeado").hidden = false;
+    document.documentElement.dataset.estado = "cadeado";
+    if (ficha.open) ficha.close();
+    const titulos = { novo: "Este escritório é só do dono", velho: "Esse link não vale mais", incompleto: "Esse link veio pela metade" };
+    const textos = {
+      novo: "Para entrar, mande <b>/escritorio</b> para a Sheila no Telegram. Ela responde com o seu link.",
+      velho: "A chave do escritório foi trocada. Mande <b>/escritorio</b> para a Sheila no Telegram e abra o link novo que ela mandar.",
+      incompleto: "Abra de novo o link que a Sheila mandou, inteiro. Ou mande <b>/escritorio</b> para ela no Telegram.",
+    };
+    $("#cadeadoTitulo").textContent = titulos[porQueTrancou] || titulos.novo;
+    $("#cadeadoTexto").innerHTML = textos[porQueTrancou] || textos.novo;
+    document.title = "Escritório trancado · naMari";
+  }
+  $("#colar").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const c = chaveDoTexto($("#colarLink").value);
+    const erro = $("#colarErro");
+    if (!c) { erro.hidden = false; erro.textContent = "Não achei a chave nesse texto. Copie o link inteiro da mensagem da Sheila (ele termina com #chave= e um monte de letras)."; return; }
+    erro.hidden = true;
+    ls.por(GUARDA.chave, c); ls.tirar(GUARDA.ultimo);
+    chave = c; porNoEndereco(c);
+    $("#colarLink").value = "";
+    $("#cadeado").hidden = true; $("#app").hidden = false;
+    document.title = "Escritório · naMari";
+    M = null; mostrarEsperando();
+    atualizar(); ligarRelogios();
+  });
+
+  // =====================================================================
+  //  BUSCAR NA SHEILA
+  // =====================================================================
+  let chave = "", carregando = false, ultimoOk = 0, ultimaTentativa = 0, falha = "";
+  function mostrarEsperando() {
+    $("#painel").innerHTML = `<section class="agora espera" aria-label="Abrindo"><div class="agora-cabeca"><span class="agora-icone"></span><div><h2>Abrindo o escritório…</h2><p class="agora-txt">A Sheila está juntando as notícias da equipe.</p></div></div></section><div class="esperando" aria-hidden="true"><i></i><i></i><i></i></div>`;
+  }
+  function mostrarAtualizado() {
+    const el = $("#atualizado");
+    el.classList.toggle("indo", carregando);
+    el.classList.toggle("velho", !!falha && !carregando);
+    let t;
+    if (carregando && !M) t = "Abrindo o escritório…";
+    else if (carregando) t = "Atualizando…";
+    else if (M && M.agora) { const r = relativo(M.agora); t = r === "agora há pouco" ? "Atualizado agora" : "Atualizado " + (/^\d/.test(r) ? "em " + r : r); }
+    else t = falha ? "Não deu para atualizar" : "";
+    if (el.textContent !== t) el.textContent = t;
+    $("#btAtualizar").classList.toggle("girando", carregando);
+    if (falha) mostrarFaixa();
+  }
+  function mostrarFaixa() {
+    const f = $("#faixa");
+    if (!falha) { f.hidden = true; f.innerHTML = ""; return; }
+    const desde = M && M.agora ? " Mostrando o que eu sabia (" + relativo(M.agora) + ")." : "";
+    const textos = {
+      rede: "📡 Sem internet agora." + desde,
+      demora: "⏳ A Sheila está demorando para responder." + desde,
+      resposta: "⚠️ A Sheila não respondeu direito agora." + desde,
+      caiu: "⚠️ Não consegui falar com a Sheila agora." + desde,
+    };
+    const t = textos[falha] || textos.resposta;
+    const html = `<span>${esc(t)} Tento de novo sozinho.</span><button type="button" id="tentar">Tentar agora</button>`;
+    if (f._html !== html) { f.innerHTML = html; f._html = html; }
+    f.hidden = false;
+  }
+  $("#faixa").addEventListener("click", (e) => { if (e.target.closest("#tentar")) atualizar(true); });
+  $("#btAtualizar").addEventListener("click", () => atualizar(true));
+
+  async function pedir() {
+    if (FIXTURE) {
+      const u = new URL(FIXTURE, location.href);
+      if (u.origin !== location.origin) throw Object.assign(new Error("fixture"), { tipo: "resposta" });
+      const r = await fetch(u, { cache: "no-store" });
+      if (!r.ok) throw Object.assign(new Error("fixture " + r.status), { tipo: "resposta" });
+      return r.json();
+    }
+    const ctrl = new AbortController(), relogioEspera = setTimeout(() => ctrl.abort(), ESPERA);
+    let r;
+    try {
+      // POST com o corpo em texto e SEM cabeçalhos: assim o navegador não faz a pergunta extra ("preflight")
+      r = await fetch(ENDERECO, { method: "POST", body: JSON.stringify({ acao: "escritorio", chave }), signal: ctrl.signal });
+    } catch (e) {
+      throw Object.assign(new Error("rede"), { tipo: ctrl.signal.aborted ? "demora" : navigator.onLine === false ? "rede" : "caiu" });
+    } finally { clearTimeout(relogioEspera); }
+    let texto = "";
+    try { texto = await r.text(); } catch (e) { throw Object.assign(new Error("rede"), { tipo: navigator.onLine === false ? "rede" : "caiu" }); }
+    try { return JSON.parse(texto); } catch (e) { throw Object.assign(new Error("não é JSON"), { tipo: "resposta" }); }
+  }
+  async function atualizar(manual) {
+    if (carregando) return;
+    if (!FIXTURE && !chave) return;
+    carregando = true; ultimaTentativa = Date.now(); mostrarAtualizado();
+    try {
+      const d = await pedir();
+      if (ehObj(d) && d.ok === false && d.erro === "chave") {
+        // a chave não vale mais: esquece a chave e o que estava guardado
+        if (chave) ls.por(GUARDA.recusada, chave);
+        ls.tirar(GUARDA.chave); ls.tirar(GUARDA.ultimo);
+        chave = ""; M = null; tirarDoEndereco();
+        carregando = false;
+        trancar("velho");
+        return;
+      }
+      if (!ehObj(d) || d.ok === false) throw Object.assign(new Error("resposta"), { tipo: "resposta" });
+      aplicar(d, Date.now());
+      falha = "";
+      if (chave) { if (ls.ler(GUARDA.chave) !== chave) ls.por(GUARDA.chave, chave); if (ls.ler(GUARDA.recusada) === chave) ls.tirar(GUARDA.recusada); }
+      if (!FIXTURE) ls.por(GUARDA.ultimo, JSON.stringify({ chegou: Date.now(), dados: d }));
+    } catch (e) {
+      falha = (navigator.onLine === false ? "rede" : e.tipo) || "resposta";
+      if (!M) mostrarErroTotal();
+    } finally {
+      carregando = false;
+      mostrarAtualizado();
+      if (!falha) mostrarFaixa();
+    }
+  }
+  function aplicar(d, chegou) {
+    const t = quando(d.agora);
+    relogio = { servidor: t ?? chegou, local: chegou };
+    M = montar(d);
+    ultimoOk = chegou;
+    desenhar();
+    if (!document.documentElement.dataset.pronto) {
+      document.documentElement.dataset.pronto = "1";
+      if (ABRIR) {
+        if (M.porId.has(ABRIR)) abrirFicha({ tipo: "func", id: ABRIR });
+        else if (M.pecaPor.has(ABRIR)) abrirFicha({ tipo: "peca", id: ABRIR });
+      }
+    }
+  }
+  function mostrarErroTotal() {
+    document.documentElement.dataset.estado = "erro";
+    $("#painel").innerHTML = `<section class="agora problema erro-total" aria-labelledby="erroTitulo"><div class="agora-cabeca"><span class="agora-icone">${icone("alerta", "")}</span><div style="text-align:left">
+      <h2 id="erroTitulo">${falha === "rede" ? "Sem internet agora" : "Não consegui falar com a Sheila"}</h2>
+      <p class="agora-txt">${falha === "rede" ? "Quando a internet voltar, o escritório abre sozinho." : "Ela pode estar ocupada. Eu tento de novo sozinho a cada 30 segundos."}</p></div></div>
+      <button class="agora-acao" style="width:100%;border:0;cursor:pointer" id="tentarDeNovo">Tentar de novo</button></section>`;
+    $("#tentarDeNovo").addEventListener("click", () => atualizar(true));
+  }
+
+  // ---------------- relógios: a cada 30 s, ao voltar para a página e quando a internet volta ----------------
+  let relogios = [];
+  function ligarRelogios() {
+    pararRelogios();
+    relogios.push(setInterval(() => { if (document.visibilityState === "visible") atualizar(); }, CADA));
+    relogios.push(setInterval(tique, 20000));
+  }
+  function pararRelogios() { relogios.forEach(clearInterval); relogios = []; }
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && !$("#app").hidden && Date.now() - ultimaTentativa > 4000) { tique(); atualizar(); } });
+  window.addEventListener("online", () => { if (!$("#app").hidden) atualizar(); });
+  window.addEventListener("offline", () => { if (!$("#app").hidden && !carregando) { falha = "rede"; mostrarAtualizado(); } });
+  window.addEventListener("pageshow", (e) => { if (e.persisted && !$("#app").hidden) atualizar(); });
+
+  // =====================================================================
+  //  COMEÇO
+  // =====================================================================
+  (function comecar() {
+    if (FIXTURE) {
+      const t = $("#teste"); t.hidden = false; t.textContent = "🧪 teste: " + FIXTURE.split("/").pop();
+      atualizar(); ligarRelogios(); return;
+    }
+    chave = lerChave();
+    if (!chave) { trancar(); return; }
+    // abre na hora com o que estava guardado; depois pergunta à Sheila
+    try {
+      const c = JSON.parse(ls.ler(GUARDA.ultimo) || "null");
+      if (c && ehObj(c.dados) && typeof c.chegou === "number") aplicar(c.dados, c.chegou);
+    } catch (e) {}
+    atualizar(); ligarRelogios();
+  })();
+</script>
+</body>
+</html>
