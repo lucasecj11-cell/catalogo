@@ -935,7 +935,11 @@
         <div class="dupla"><section class="bloco" id="semana" aria-labelledby="semanaTitulo"></section><section class="bloco" id="diario" aria-labelledby="diarioTitulo"></section></div>
         <section class="bloco" id="atalhos" aria-labelledby="atalhosTitulo"></section>`;
     }
-    desenharAgora(); desenharAvisos(); desenharPlanta(); desenharEsteira(); desenharSemana(); desenharDiario(); desenharAtalhos();
+    // cada bloco se desenha sozinho: se um der erro com algum dado estranho, os outros aparecem do mesmo jeito
+    for (const [onde, f] of [["#blocoAgora", desenharAgora], ["#avisos", desenharAvisos], ["#planta", desenharPlanta], ["#esteiraPecas", desenharEsteira],
+      ["#semana", desenharSemana], ["#diario", desenharDiario], ["#atalhos", desenharAtalhos]]) {
+      try { f(); } catch (e) { console.error("bloco " + onde + ": " + (e && e.message)); $(onde).innerHTML = `<p class="bloco-sub">Não consegui mostrar esta parte agora.</p>`; }
+    }
     if (fichaAberta) desenharFicha(fichaAberta, true);
     tique();
     if (foco) { const el = document.querySelector(`[data-chave="${CSS.escape(foco)}"]`); if (el && el !== document.activeElement) el.focus({ preventScroll: true }); }
