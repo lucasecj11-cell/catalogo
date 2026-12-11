@@ -833,7 +833,7 @@
       const k = faseChave(f.id);
       totais.set(k, numero(f.total));
       if (k !== "esgotada" && porId.has(str(f.quem)) && porId.get(str(f.quem)).existe && !salaDaFase.has(k)) salaDaFase.set(k, str(f.quem));
-      if (!nomeDaFase.has(k)) { nomeDaFase.set(k, str(f.nome) || str(f.id)); extras.push(k); }
+      if (!nomeDaFase.has(k)) { nomeDaFase.set(k, (str(f.nome) || str(f.id)).replace(/[<>]/g, "")); extras.push(k); }
     }
 
     // peças
@@ -846,7 +846,7 @@
       const parada = ehObj(p.parada) ? { horas: numero(p.parada.horas), motivo: str(p.parada.motivo), quem: str(p.parada.quem) } : null;
       const fase = faseChave(str(p.situacao));
       pecas.push({
-        codigo, n: i, linha: numero(p.linha), fase, situacao: nomeDaFase.get(fase) || maiuscula(str(p.situacao)) || "—",
+        codigo, n: i, linha: numero(p.linha), fase, situacao: nomeDaFase.get(fase) || maiuscula(str(p.situacao).replace(/[<>]/g, "")) || "—",
         nome: str(p.nome), preco: numero(p.preco), chegou: str(p.chegou), quem: str(p.quem),
         foto: imgSegura(p.foto), miniatura: imgSegura(p.miniatura),
         parada: parada && (parada.motivo || parada.horas !== null) ? parada : null, problema: problemaDe(p.problema),
@@ -884,7 +884,7 @@
     }
     atividade.sort((a, b) => (b.t ?? -Infinity) - (a.t ?? -Infinity));
 
-    const semana = lista(d.semana).filter((s) => ehObj(s) && /^\d{4}-\d{2}-\d{2}$/.test(str(s.dia)))
+    const semana = lista(d.semana).filter((s) => ehObj(s) && /^\d{4}-\d{2}-\d{2}$/.test(str(s.dia)) && isFinite(Date.parse(str(s.dia) + "T12:00:00-03:00")))
       .map((s) => ({ dia: str(s.dia), chegaram: numero(s.chegaram), visitas: numero(s.visitas), pedidos: numero(s.pedidos), valor: numero(s.valor) }))
       .sort((a, b) => (a.dia < b.dia ? -1 : 1)).slice(-7);
 
@@ -1122,7 +1122,7 @@
   function htmlPecaLinha(p, onde) {
     const dorme = esperaFolga(p), motivo = porQueParada(p);
     const tempo = p.parada && !dorme && duracao(p.parada.horas) ? "Parada há " + duracao(p.parada.horas) : "";
-    const det = [p.situacao, p.chegou ? `chegou <span data-rel="${esc(p.chegou)}"></span>` : "", p.quem ? "mandou " + esc(p.quem) : ""].filter(Boolean).join(" · ");
+    const det = [esc(p.situacao), p.chegou ? `chegou <span data-rel="${esc(p.chegou)}"></span>` : "", p.quem ? "mandou " + esc(p.quem) : ""].filter(Boolean).join(" · ");
     const cls = pecaParada(p) ? (p.parada && !dorme ? " parada" : " problema") : "";
     const em = dorme ? `<em class="calmo">🌙 ${esc(maiuscula(motivo))}</em>` : motivo || tempo ? `<em>${esc(maiuscula([tempo, motivo].filter(Boolean).join(": ")))}</em>` : "";
     return `<li><button class="peca-linha${cls}" data-peca="${esc(p.codigo)}" data-chave="${onde}-${esc(p.codigo)}">
@@ -1490,15 +1490,14 @@
       return r.json();
     }
     const ctrl = new AbortController(), relogioEspera = setTimeout(() => ctrl.abort(), ESPERA);
-    let r;
+    let texto = "";
     try {
       // POST com o corpo em texto e SEM cabeçalhos: assim o navegador não faz a pergunta extra ("preflight")
-      r = await fetch(ENDERECO, { method: "POST", body: JSON.stringify({ acao: "escritorio", chave }), signal: ctrl.signal });
+      const r = await fetch(ENDERECO, { method: "POST", body: JSON.stringify({ acao: "escritorio", chave }), signal: ctrl.signal });
+      texto = await r.text(); // o prazo vale até a resposta chegar INTEIRA (se travar no meio, desiste aos 25 s e tenta de novo)
     } catch (e) {
       throw Object.assign(new Error("rede"), { tipo: ctrl.signal.aborted ? "demora" : navigator.onLine === false ? "rede" : "caiu" });
     } finally { clearTimeout(relogioEspera); }
-    let texto = "";
-    try { texto = await r.text(); } catch (e) { throw Object.assign(new Error("rede"), { tipo: navigator.onLine === false ? "rede" : "caiu" }); }
     try { return JSON.parse(texto); } catch (e) { throw Object.assign(new Error("não é JSON"), { tipo: "resposta" }); }
   }
   async function atualizar(manual) {

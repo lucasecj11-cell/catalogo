@@ -569,9 +569,9 @@
   const SITE = "https://lucasecj11-cell.github.io/catalogo/"; // o link de uma peça é este + #código (ex.: #N0007)
   const GUARDADO = "namari-catalogo-v1"; // as peças da última visita, guardadas no celular: o catálogo abre na hora
   const VALIDADE = 7 * 24 * 3600e3;      // guardadas há mais de 7 dias não valem (aí espera a Sheila)
-  // só conta visita e pedido no endereço de verdade (o do SITE): no computador de testes, na rede de casa ou numa cópia
-  // da página, nunca manda nada para a Sheila. Se o catálogo mudar de endereço, a contagem acompanha o SITE.
-  const TESTE = location.protocol !== "https:" || location.hostname !== new URL(SITE).hostname;
+  // só conta visita e pedido no endereço EXATO do catálogo (o SITE): no computador de testes, na rede de casa, na cópia
+  // de teste em /novo/ ou numa cópia da página, nunca manda nada para a Sheila. Mudou o endereço? A contagem acompanha o SITE.
+  const TESTE = location.origin + location.pathname.replace(/index\.html$/, "") !== SITE;
 
   const CORACAO = '<svg class="coracao" viewBox="0 0 24 22" aria-hidden="true"><use href="#i-cor"/></svg>';
   const icone = (id) => `<svg class="ico" aria-hidden="true"><use href="#i-${id}"/></svg>`;
@@ -986,15 +986,29 @@
     $("#total").textContent = real(totalSacola()) || "R$ 0";
     atualizarZap();
   }
-  // Com as peças NOVAS da Sheila (nunca com as guardadas no celular): peça da sacolinha que esgotou sai dela, com um aviso.
+  // Com as peças NOVAS da Sheila (nunca com as guardadas no celular): peça da sacolinha que esgotou sai dela, com um aviso,
+  // e as outras ficam com o preço, o nome e a foto de AGORA (a sacola pode ter sido montada com as peças da última visita).
   function conferirSacola() {
+    const antes = JSON.stringify(sacola);
     const saiu = sacola.filter((i) => !pecas.some((p) => p.codigo === i.codigo));
-    if (!saiu.length) return;
     sacola = sacola.filter((i) => !saiu.includes(i));
+    const mudou = [];
+    sacola.forEach((i) => {
+      const p = pecas.find((x) => x.codigo === i.codigo), preco = num(p.preco);
+      if (preco !== i.preco) mudou.push({ nome: p.nome || i.nome, preco });
+      Object.assign(i, { preco, nome: p.nome || i.nome, foto: p.foto || i.foto });
+    });
+    if (JSON.stringify(sacola) === antes) return;
     salvarSacola();
     if ($("#sacola").open) desenharSacola();
-    const nomes = [...new Set(saiu.map((i) => i.nome))].map((n) => "<b>" + esc(n) + "</b>");
-    recado(nomes.length > 1 ? `💔 As peças ${junta(nomes)} esgotaram e saíram da sua sacola` : `💔 A peça ${nomes[0]} esgotou e saiu da sua sacola`);
+    const avisos = [];
+    if (saiu.length) {
+      const nomes = [...new Set(saiu.map((i) => i.nome))].map((n) => "<b>" + esc(n) + "</b>");
+      avisos.push(nomes.length > 1 ? `💔 As peças ${junta(nomes)} esgotaram e saíram da sua sacola` : `💔 A peça ${nomes[0]} esgotou e saiu da sua sacola`);
+    }
+    [...new Map(mudou.map((m) => [m.nome, m])).values()].forEach((m) =>
+      avisos.push(`🏷️ O preço de <b>${esc(m.nome)}</b> mudou` + (m.preco ? `: agora é ${real(m.preco)}` : "") + ". A sacolinha já está certinha."));
+    if (avisos.length) recado(avisos.join("<br>"));
   }
   function voar(de) {
     if (calmo) return;
@@ -1219,12 +1233,22 @@
     irParaAlvo(daSheila);
   }
   // link de uma peça (#N0007): leva até ela assim que ela estiver na tela; se já esgotou, avisa com carinho
+  let alvoGuardado = ""; // link achado só nas peças guardadas: confere de novo quando a Sheila responder
   function irParaAlvo(daSheila) {
+    if (daSheila && alvoGuardado) {
+      const ainda = pecas.some((x) => x.codigo === alvoGuardado);
+      alvoGuardado = "";
+      if (!ainda) {
+        try { history.replaceState(history.state, "", location.pathname + location.search); } catch (e) { /* tudo bem */ }
+        recado("💔 Essa peça já esgotou. Mas tem muita novidade aqui!");
+      }
+    }
     if (!alvo) return;
     const p = pecas.find((x) => x.codigo === alvo);
     if (!p && !daSheila) return; // não está nas guardadas: espera a Sheila
     const codigo = alvo; alvo = "";
     if (p) {
+      if (!daSheila) alvoGuardado = codigo;
       try { history.replaceState(history.state, "", "#" + codigo); } catch (e) { /* tudo bem */ }
       irPara(p, true);
     } else recado("💔 Essa peça já esgotou. Mas tem muita novidade aqui!");
